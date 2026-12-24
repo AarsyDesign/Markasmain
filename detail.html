@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dua Markas — RTS Santai 5 Lawan 5 | Markas Main</title>
+<meta name="description" content="Dua Markas adalah RTS santai 5 lawan 5 di browser: rebut caravan emas, bangun markas, hancurkan kristal lawan dalam ronde 8 menit. Lima peran fisik, dua map organik, main gratis sebagai guest.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#101b0d">
+<link rel="canonical" href="https://markasmain.web.id/game/dua-markas">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Markas Main">
+<meta property="og:title" content="Dua Markas — RTS Santai 5 Lawan 5 | Markas Main">
+<meta property="og:description" content="Dua Markas adalah RTS santai 5 lawan 5 di browser: rebut caravan emas, bangun markas, hancurkan kristal lawan dalam ronde 8 menit. Lima peran fisik, dua map organik, main gratis sebagai guest.">
+<meta property="og:url" content="https://markasmain.web.id/game/dua-markas">
+<meta property="og:image" content="https://markasmain.web.id/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Markas Main dan Dua Markas, RTS santai 5 lawan 5">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dua Markas — RTS Santai 5 Lawan 5 | Markas Main">
+<meta name="twitter:description" content="Dua Markas adalah RTS santai 5 lawan 5 di browser: rebut caravan emas, bangun markas, hancurkan kristal lawan dalam ronde 8 menit. Lima peran fisik, dua map organik, main gratis sebagai guest.">
+<meta name="twitter:image" content="https://markasmain.web.id/og-preview.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Dua Markas","url":"https://markasmain.web.id/game/dua-markas","genre":["RTS","Strategy"],"gamePlatform":"Web browser","playMode":"MultiPlayer","inLanguage":["id","en"],"isAccessibleForFree":true,"image":"https://markasmain.web.id/cover-dua-markas.jpg","description":"Relaxed 5v5 browser RTS. Capture the gold caravan, build your base, destroy the enemy crystal in 8-minute rounds."}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/logo-markas-main-192.png">
+<link rel="apple-touch-icon" href="/logo-markas-main-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+<style>
+:root{
+  --bg:#101b0d;--bg2:#16240f;--panel:#1d2b16;--panel2:#24351b;
+  --ink:#f7ecd2;--muted:#cfc09c;--dim:#a8946f;--gold:#e8b64c;--gold2:#f7d774;
+  --line:rgba(232,182,76,.28);--line2:rgba(247,236,210,.13);
+  --green:#7bc96f;--blue:#5ea8ff;--red:#ff7a6b;--shadow:0 24px 60px rgba(0,0,0,.38);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(900px 520px at 12% -8%,rgba(232,182,76,.17),transparent 62%),
+  radial-gradient(820px 520px at 92% 4%,rgba(94,168,255,.12),transparent 60%),
+  linear-gradient(180deg,#13200e 0%,var(--bg) 42%,#0c150a 100%);
+  color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1180px,calc(100% - 36px));margin-inline:auto}
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(16,27,13,.82);border-bottom:1px solid var(--line2)}
+.topbar-in{min-height:68px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:900;letter-spacing:.04em}
+.brand-mark{width:42px;height:42px;border-radius:12px;display:block;object-fit:cover;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.brand small{display:block;color:var(--dim);font-size:11px;letter-spacing:.16em;font-weight:800}
+.brand span{font-size:18px;line-height:1.05}
+.nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+.nav a{text-decoration:none;color:var(--muted);font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px}
+.nav a:hover{background:rgba(247,236,210,.08);color:var(--ink)}
+.nav a.btn-primary{color:#2a1c0e}
+.lang{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;margin-left:4px}
+.lang button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:900;font-size:13px;padding:10px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#2a1c0e}
+.global-line{color:var(--dim);font-weight:750;font-size:14px;margin-top:16px}
+.nav a.btn-primary:hover{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1c0e}
+.btn{appearance:none;border:1px solid transparent;border-radius:999px;padding:12px 18px;font:inherit;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;transition:transform .16s ease,background .16s ease,border-color .16s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1c0e;box-shadow:0 12px 28px rgba(232,182,76,.24),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-ghost{background:rgba(247,236,210,.07);border-color:var(--line2);color:var(--ink)}
+.btn[disabled]{cursor:not-allowed;opacity:.58;transform:none}
+.hero{padding:54px 0 34px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr);gap:34px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold2);font-size:12px;font-weight:900;letter-spacing:.17em;text-transform:uppercase}
+.eyebrow:before{content:"";width:34px;height:2px;background:var(--gold);border-radius:2px}
+h1{font-size:clamp(42px,6.2vw,76px);line-height:.98;letter-spacing:-.045em;margin:18px 0 20px;max-width:720px}
+h1 em{font-style:normal;color:var(--gold2)}
+.lead{color:var(--muted);font-size:clamp(17px,2vw,20px);line-height:1.65;max-width:650px;margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-actions .btn{padding:15px 22px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px;max-width:650px}
+.stat{background:rgba(247,236,210,.055);border:1px solid var(--line2);border-radius:16px;padding:15px 16px}
+.stat strong{display:block;font-size:24px;line-height:1;color:var(--ink)}
+.stat span{display:block;color:var(--dim);font-size:13px;line-height:1.35;margin-top:7px;font-weight:700}
+.hero-visual{position:relative}
+.hero-frame{border-radius:28px;overflow:hidden;border:1px solid rgba(232,182,76,.38);box-shadow:var(--shadow);background:#22351a}
+.hero-frame img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.hero-caption{position:absolute;left:18px;right:18px;bottom:18px;display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:18px;background:rgba(24,17,8,.86);border:1px solid rgba(232,182,76,.34);backdrop-filter:blur(12px)}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(123,201,111,.16);flex:0 0 auto}
+.hero-caption strong{display:block;font-size:16px}
+.hero-caption span{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.4}
+.hero-caption a{margin-left:auto;flex:0 0 auto}
+.section{padding:34px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:20px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.035em;margin:8px 0 0}
+.section-head p{color:var(--muted);line-height:1.6;margin:0;max-width:520px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.search{flex:1 1 280px;display:flex;align-items:center;gap:10px;background:rgba(247,236,210,.06);border:1px solid var(--line2);border-radius:999px;padding:0 16px;min-height:50px}
+.search svg{flex:0 0 auto;color:var(--dim)}
+.search input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-weight:700}
+.search input::placeholder{color:var(--dim)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line2);background:rgba(247,236,210,.055);color:var(--muted);border-radius:999px;padding:11px 15px;font:inherit;font-weight:850;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#2a1c0e}
+.rack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{overflow:hidden;border-radius:var(--radius);background:linear-gradient(180deg,rgba(247,236,210,.075),rgba(247,236,210,.035));border:1px solid var(--line2);box-shadow:0 18px 42px rgba(0,0,0,.24)}
+.card[hidden]{display:none}
+.card-cover{position:relative;background:#22351a}
+.card-cover img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.badge{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border-radius:999px;background:rgba(20,34,15,.88);border:1px solid rgba(123,201,111,.45);color:#dff3d8;font-size:12px;font-weight:900;letter-spacing:.04em;backdrop-filter:blur(8px)}
+.badge:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.card-body{padding:22px}
+.card-top{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.card h3{font-size:28px;letter-spacing:-.025em;margin:0}
+.genre{color:var(--gold2);font-weight:850;font-size:13px;margin-top:6px}
+.price{flex:0 0 auto;border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:7px 10px;font-size:12px;font-weight:900}
+.card p{color:var(--muted);line-height:1.65;margin:15px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.tag{font-size:12px;font-weight:800;color:var(--muted);background:rgba(247,236,210,.07);border:1px solid var(--line2);padding:7px 9px;border-radius:999px}
+.card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:21px}
+.card-actions .btn{flex:1 1 170px}
+.placeholder{border-style:dashed;border-color:rgba(232,182,76,.34);background:
+  radial-gradient(420px 240px at 50% 0%,rgba(232,182,76,.09),transparent 65%),
+  linear-gradient(180deg,rgba(247,236,210,.045),rgba(247,236,210,.02))}
+.empty-cover{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:28px;background:
+  linear-gradient(rgba(247,236,210,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(247,236,210,.045) 1px,transparent 1px),
+  #182713;background-size:34px 34px}
+.empty-mark{width:76px;height:76px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;border:1px dashed rgba(232,182,76,.55);color:var(--gold2);background:rgba(42,28,14,.55);font-size:34px;font-weight:900}
+.empty-cover strong{font-size:20px}
+.empty-cover span{display:block;color:var(--dim);line-height:1.55;margin-top:8px;max-width:390px}
+.empty-state{display:none;border:1px dashed var(--line);border-radius:18px;padding:26px;text-align:center;color:var(--muted);line-height:1.6}
+.empty-state.show{display:block}
+.gallery{display:grid;grid-template-columns:1.25fr .875fr .875fr;gap:16px}
+.shot{margin:0;overflow:hidden;border-radius:20px;border:1px solid var(--line2);background:var(--panel)}
+.shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.shot figcaption{padding:14px 16px;color:var(--muted);line-height:1.5;font-size:14px}
+.shot figcaption strong{color:var(--ink);display:block;font-size:15px;margin-bottom:3px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{border:1px solid var(--line2);background:rgba(247,236,210,.05);border-radius:20px;padding:22px}
+.step-num{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(232,182,76,.14);border:1px solid var(--line);color:var(--gold2);font-weight:950;margin-bottom:16px}
+.step h3{margin:0 0 9px;font-size:19px}
+.step p{margin:0;color:var(--muted);line-height:1.65}
+.social{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.72fr);gap:22px;align-items:stretch;border:1px solid var(--line);border-radius:26px;padding:28px;background:
+  radial-gradient(560px 300px at 0% 0%,rgba(232,182,76,.13),transparent 62%),
+  linear-gradient(135deg,rgba(58,40,17,.72),rgba(29,43,22,.82));box-shadow:var(--shadow)}
+.social h2{margin-top:8px}
+.social p{color:var(--muted);line-height:1.7;max-width:680px}
+.social-panel{border:1px solid var(--line2);background:rgba(12,21,10,.48);border-radius:20px;padding:20px}
+.social-row{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid var(--line2)}
+.social-row:last-of-type{border-bottom:0}
+.social-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(247,236,210,.07);border:1px solid var(--line2);color:var(--gold2);flex:0 0 auto}
+.social-row strong{display:block}
+.social-row span{display:block;color:var(--dim);font-size:13px;line-height:1.45;margin-top:2px}
+.status{margin-left:auto;flex:0 0 auto;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:6px 9px;font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
+.lb-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.lb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lb-seg{border:1px solid var(--line2);background:rgba(247,236,210,.05);border-radius:20px;padding:20px}
+.lb-seg.wide{grid-column:1/-1}
+.lb-seg.dim{opacity:.42}
+.lb-seg .lb-title{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.lb-seg .lb-no1{font-size:24px;font-weight:950;margin:10px 0 4px}
+.lb-seg .lb-val{color:var(--muted);line-height:1.6;font-size:14.5px}
+.lb-note{color:var(--dim);line-height:1.65;margin:14px 0 0;font-size:14.5px}
+.submit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.72fr);gap:22px;align-items:start}
+.submit-card{border:1px solid var(--line);border-radius:26px;padding:26px;background:linear-gradient(160deg,rgba(58,40,17,.55),rgba(29,43,22,.78));box-shadow:var(--shadow)}
+.submit-card label{display:block;font-weight:850;font-size:14px;margin:16px 0 7px}
+.submit-card label:first-of-type{margin-top:6px}
+.submit-card input,.submit-card select,.submit-card textarea{width:100%;border:1px solid var(--line2);background:rgba(12,21,10,.6);color:var(--ink);border-radius:13px;padding:13px 14px;font:inherit}
+.submit-card textarea{min-height:92px;resize:vertical}
+.submit-card input[disabled],.submit-card select[disabled],.submit-card textarea[disabled]{opacity:.55}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hint{color:var(--dim);font-size:13px;line-height:1.55;margin-top:6px}
+.notice{border:1px solid var(--line);background:rgba(232,182,76,.1);border-radius:15px;padding:14px 16px;line-height:1.6;color:var(--muted)}
+.notice strong{color:var(--gold2)}
+.msgbox{display:none;border-radius:14px;padding:13px 15px;line-height:1.6;margin-top:16px;overflow-wrap:anywhere}
+.msgbox.show{display:block}.msgbox.ok{background:rgba(123,201,111,.14);border:1px solid rgba(123,201,111,.45)}
+.msgbox.err{background:rgba(255,122,107,.13);border:1px solid rgba(255,122,107,.45)}
+.checkline{display:flex;gap:10px;align-items:flex-start;font-weight:700!important;line-height:1.55}
+.checkline input{width:auto;margin-top:3px}
+.cover-preview{display:none;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:15px;border:1px solid var(--line2);margin-top:10px}
+.cover-preview.show{display:block}
+.player{display:none;margin-top:22px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#0c150a;box-shadow:var(--shadow)}
+.player.show{display:block}
+.player-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--line2)}
+.player-head strong{font-size:19px}.player-head span{color:var(--dim);font-size:13px}
+.player-head .spacer{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.player iframe{width:100%;height:min(78vh,720px);border:0;background:#000;display:block}
+.hp-only{display:none}
+@media(max-width:900px){.submit-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.frow{grid-template-columns:1fr}.submit-card{padding:20px}.player iframe{height:72vh}}
+.footer{padding:44px 0 30px;color:var(--dim);border-top:1px solid var(--line2);margin-top:44px;background:rgba(0,0,0,.16)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:30px;line-height:1.65;font-size:14px}
+.footer-brand{display:flex;gap:14px;align-items:flex-start}.footer-brand img{width:56px;height:56px;border-radius:16px;flex:0 0 auto}
+.footer h3{color:var(--ink);font-size:15px;margin:2px 0 12px;letter-spacing:.04em}.footer p{margin:0}
+.footer nav{display:grid;gap:9px}.footer a{color:var(--muted);text-decoration:none;font-weight:700}.footer a:hover{color:var(--gold2)}
+.footer-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line2);margin-top:34px;padding-top:20px;font-size:13px;line-height:1.6}
+@media(max-width:820px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr}.footer-bottom{display:grid}}
+:focus-visible{outline:3px solid rgba(247,215,116,.75);outline-offset:3px}
+@media (max-width:900px){
+  .nav a:not(.btn){display:none}
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  .hero-visual{order:2}
+  .rack,.social{grid-template-columns:1fr}
+  .lb-grid{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .shot:first-child{grid-column:1/-1}
+  .steps{grid-template-columns:1fr}
+  .section-head{display:block}
+  .section-head p{margin-top:12px}
+}
+@media (max-width:560px){
+  .wrap{width:min(100% - 24px,1180px)}
+  .topbar-in{min-height:62px;gap:10px}
+  .brand small{display:none}
+  .brand span{font-size:15px;white-space:nowrap}
+  .lang button{padding:8px 9px}
+  .nav .btn{white-space:nowrap}
+  .brand-mark{width:38px;height:38px}
+  .nav .btn{padding:10px 13px;font-size:14px}
+  .hero{padding-top:28px;gap:24px}
+  h1{font-size:43px}
+  .stats{grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{padding:12px}
+  .stat strong{font-size:20px}
+  .stat span{font-size:11px}
+  .hero-caption{align-items:flex-start}
+  .hero-caption a{display:none}
+  .gallery{grid-template-columns:1fr}
+  .shot:first-child{grid-column:auto}
+  .card-body,.social{padding:20px}
+  .card-top{display:block}
+  .price{display:inline-block;margin-top:12px}
+  .toolbar{display:block}
+  .filters{margin-top:10px}
+  .chip{flex:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+.lb-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.lb-tabs::-webkit-scrollbar{display:none}.lb-tabs .chip{white-space:nowrap;flex:0 0 auto}
+@media(max-width:560px){
+ #leaderboard{padding:18px 0}
+ #leaderboard .section-head{margin-bottom:10px}
+ #leaderboard h2{font-size:24px}
+ #leaderboard .section-head p{font-size:13px;line-height:1.45;margin-top:8px}
+ .lb-tabs{gap:6px;margin-bottom:10px}
+ .lb-tabs .chip{padding:7px 10px;font-size:12px}
+ .lb-grid{grid-template-columns:1fr 1fr;gap:8px}
+ .lb-seg{padding:11px 12px;border-radius:14px}
+ .lb-seg .lb-title{font-size:10px}
+ .lb-seg .lb-no1{font-size:16px;margin:5px 0 2px;overflow-wrap:anywhere}
+ .lb-seg .lb-val{font-size:12px;line-height:1.45}
+ .lb-note{font-size:12px;line-height:1.5;margin-top:10px}
+}
+.page-hero{padding:38px 0 8px}.page-hero h1{font-size:clamp(38px,6vw,64px)}
+.role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+
+/* Detail premium compact */
+.btn-submit{background:rgba(232,182,76,.16);border:2px solid var(--gold);color:var(--gold2)}
+.page-hero{padding:30px 0 6px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:26px;align-items:center}
+.page-hero h1{font-size:clamp(40px,6vw,64px);margin:12px 0 14px}
+.page-hero .lead{font-size:17px}
+.hero-cover{border-radius:22px;overflow:hidden;border:1px solid rgba(232,182,76,.4);box-shadow:var(--shadow)}
+.hero-cover img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}
+.online-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 10px;border-radius:999px;background:rgba(123,201,111,.13);border:1px solid rgba(123,201,111,.5);color:#dff3d4;font-weight:850;font-size:13px;line-height:1;white-space:nowrap}
+.online-pill .dot{width:9px;height:9px;border-radius:50%;background:#7fc96b;flex:0 0 auto;animation:onlinePulse 2s infinite}
+.online-pill strong{font-size:15px;font-variant-numeric:tabular-nums}
+@keyframes onlinePulse{0%{box-shadow:0 0 0 0 rgba(127,201,107,.45)}70%{box-shadow:0 0 0 7px rgba(127,201,107,0)}100%{box-shadow:0 0 0 0 rgba(127,201,107,0)}}
+@media(prefers-reduced-motion:reduce){.online-pill .dot{animation:none}}
+.section{padding:24px 0}
+h2{font-size:clamp(26px,3.4vw,36px)}
+.gallery{gap:12px}.shot{border-radius:16px}.shot figcaption{padding:11px 13px;font-size:13px}
+.steps{gap:12px}.step{padding:16px;border-radius:16px}.step-num{width:32px;height:32px;margin-bottom:10px}
+.role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.role-card{border:1px solid var(--line2);border-radius:18px;padding:15px;background:linear-gradient(180deg,rgba(247,236,210,.075),rgba(247,236,210,.03));box-shadow:0 14px 32px rgba(0,0,0,.22)}
+.role-head{display:flex;gap:12px;align-items:center}
+.role-sprite{flex:none;width:72px;height:72px;border-radius:14px;border:1px solid rgba(232,182,76,.45);background-color:rgba(20,34,15,.75);background-image:url(/atlas.png?v=submit-kurasi-20261224);background-size:1536px 1758px;background-repeat:no-repeat;image-rendering:pixelated}
+.role-card h3{margin:0;font-size:18px}.role-card .role-sub{color:var(--gold2);font-size:12px;font-weight:850;margin-top:3px}
+.role-card p{color:var(--muted);font-size:13.5px;line-height:1.55;margin:11px 0}
+.stat-row{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center;font-size:12px;font-weight:800;color:var(--muted);margin-top:9px}.stat-row .track{grid-column:1/-1;order:3}.stat-row span{white-space:nowrap}
+.stat-row .track{height:7px;border-radius:99px;background:rgba(247,236,210,.12);overflow:hidden}
+.stat-row .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#b9822e,var(--gold2))}
+.stat-row em{font-style:normal;color:var(--ink);white-space:nowrap}
+.role-meta{color:var(--dim);font-size:12px;line-height:1.55;margin-top:11px;border-top:1px solid var(--line2);padding-top:10px}
+.role-skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.role-skills span{font-size:11px;font-weight:850;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:5px 8px;background:rgba(232,182,76,.08)}
+@media(max-width:900px){.page-hero{grid-template-columns:1fr}.nav a:not(.btn):not(.nav-submit){display:none}.nav a.nav-submit{display:inline-flex;color:var(--gold2);border:1px solid var(--line);font-weight:900}}
+@media(max-width:560px){
+ .wrap{width:min(100% - 24px,1180px)}.topbar-in{gap:7px}.brand{gap:8px}.brand-mark{width:34px;height:34px}.brand span{font-size:14px}
+ .nav{gap:5px}.nav a.nav-submit{padding:8px 9px;font-size:12px;white-space:nowrap}.lang button{padding:7px 7px;font-size:12px}.nav .btn{display:none}
+ .page-hero{padding-top:22px;gap:18px}.page-hero h1{font-size:42px}.hero-actions{display:grid;grid-template-columns:1fr 1fr}.hero-actions .btn{padding:13px 10px}
+ .section{padding:18px 0}.section-head{margin-bottom:14px}
+ .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.gallery::-webkit-scrollbar{display:none}
+ .shot{flex:0 0 82%;scroll-snap-align:start}.shot:first-child{grid-column:auto}
+ .steps{grid-template-columns:1fr;gap:9px}.step{padding:13px 15px}.step p{font-size:14px}
+ .role-grid{grid-template-columns:1fr 1fr;gap:9px}.role-card{padding:12px}.role-head{display:block}.role-sprite{width:64px;height:64px;margin-bottom:9px}
+ .role-card h3{font-size:15px}.role-card p{font-size:12.5px}.stat-row{font-size:11.5px}
+}
+@media(max-width:380px){.role-grid{grid-template-columns:1fr}}
+
+/* Preview lengkap, fakta, changelog */
+.jumpnav{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0 2px}
+.jumpnav a{color:var(--gold2);border:1px solid var(--line);background:rgba(232,182,76,.07);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:900;text-decoration:none}
+.preview-viewer{border:1px solid rgba(232,182,76,.4);border-radius:20px;overflow:hidden;background:var(--panel);box-shadow:var(--shadow)}
+.preview-viewer img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.preview-viewer figcaption{padding:13px 16px;color:var(--muted);line-height:1.55;font-size:14px}
+.preview-viewer figcaption strong{color:var(--ink);display:block;font-size:16px;margin-bottom:2px}
+.preview-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
+.preview-thumbs button{padding:0;border:2px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--panel);cursor:pointer;font:inherit;text-align:left}
+.preview-thumbs button[aria-pressed="true"]{border-color:var(--gold)}
+.preview-thumbs img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.preview-thumbs span{display:block;padding:8px 10px;color:var(--muted);font-size:12px;font-weight:850;line-height:1.35}
+.fact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fact{border:1px solid var(--line2);border-radius:16px;padding:15px;background:linear-gradient(180deg,rgba(247,236,210,.075),rgba(247,236,210,.03))}
+.fact small{display:block;color:var(--gold2);font-size:11px;font-weight:950;letter-spacing:.07em;text-transform:uppercase}
+.fact strong{display:block;margin-top:7px;font-size:16px;line-height:1.4}
+.fact span{display:block;color:var(--dim);font-size:13px;line-height:1.5;margin-top:4px}
+.changelog{display:grid;gap:0;border:1px solid var(--line2);border-radius:20px;overflow:hidden;background:rgba(247,236,210,.035)}
+.cl-row{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:16px 18px;border-bottom:1px solid var(--line2)}
+.cl-row:last-child{border-bottom:0}
+.cl-date{color:var(--gold2);font-weight:950;font-size:13px;line-height:1.5}
+.cl-date em{display:inline-block;font-style:normal;border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:11px;margin-top:6px;color:var(--gold2);background:rgba(232,182,76,.08)}
+.cl-row h3{margin:0 0 5px;font-size:16px}
+.cl-row p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
+@media(max-width:900px){.fact-grid{grid-template-columns:1fr 1fr}.preview-thumbs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.preview-thumbs{display:flex;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.preview-thumbs::-webkit-scrollbar{display:none}.preview-thumbs button{flex:0 0 42%}.fact-grid{gap:9px}.fact{padding:12px}.fact strong{font-size:14px}.cl-row{grid-template-columns:1fr;gap:7px;padding:14px 15px}.cl-date em{margin:0 0 0 8px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+<a class="brand" href="/"><img class="brand-mark" src="/logo-markas-main-192.png" alt="" width="42" height="42"><span><small data-i18n="brandSmall">BASECAMP GAME INDIE</small>Markas Main</span></a>
+<nav class="nav"><a href="/" data-i18n="navGames">Rak Game</a><a href="/game/dua-markas">Dua Markas</a><a class="nav-submit" href="/submit" data-i18n="navSubmit">Submit Game</a><span class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span><a class="btn btn-primary" href="/main" data-i18n="navPlay">Main Sekarang</a></nav>
+</div></header>
+<main><section class="wrap page-hero"><div><span class="eyebrow" data-i18n="heroEyebrow">Detail game</span><h1>Dua Markas</h1>
+<p class="lead" data-i18n="heroLead">RTS santai 5 lawan 5 di browser. Rebut caravan emas, bangun markas, hancurkan kristal lawan. Bot mengisi kubu, ronde 8 menit, main sebagai guest dengan username unik khusus game ini.</p>
+<div class="chips"><span class="online-pill" title="Manusia asli di ronde Dua Markas, bot tidak dihitung"><span class="dot" aria-hidden="true"></span><strong id="dmOnlineNum">–</strong><span id="dmOnlineLabel">online sekarang</span></span><span class="tag" data-i18n="chipFree">Gratis main</span><span class="tag">5 vs 5</span><span class="tag" data-i18n="chipRound">Ronde 8 menit</span><span class="tag" data-i18n="chipMaps">2 map organik</span><span class="tag">Guest</span></div>
+<div class="hero-actions"><a class="btn btn-primary" href="/main" data-i18n="heroPlay">Main Sekarang</a><a class="btn btn-submit" href="/submit" data-i18n="heroSubmit">🧩 Submit Game Kamu</a></div></div>
+<div class="hero-cover"><img src="/cover-dua-markas.jpg" alt="Map Lembah Dua Gerbang di Dua Markas" width="1280" height="720"></div></section>
+<nav class="wrap jumpnav" aria-label="Bagian halaman detail">
+<a href="#preview" data-i18n="jumpPreview">🖼️ Preview</a><a href="#detail-fakta" data-i18n="jumpDetail">📋 Detail</a><a href="#cara-main" data-i18n="jumpHow">🎮 Cara Main</a><a href="#peran" data-i18n="jumpRoles">⚔️ Peran</a><a href="#changelog">📝 Changelog</a>
+</nav>
+
+  <section class="wrap section" id="preview">
+    <div class="section-head">
+      <div><span class="eyebrow">Preview</span><h2 data-i18n="previewTitle">Lihat dulu sebelum main.</h2></div>
+      <p data-i18n="detailLead">Dua map organik, caravan yang bisa direbut di tengah jalan, monster sungai, dan mini-bos. Semua peran fisik, tanpa sihir.</p>
+    </div>
+    <figure class="preview-viewer" style="margin:0">
+      <img id="pvImg" src="/cover-dua-markas.jpg" alt="Preview Dua Markas" width="1280" height="720">
+      <figcaption id="pvCap"><strong>Lembah Dua Gerbang</strong><span data-i18n="gal1b">Sungai berliku, Pasar Rempah, Arungan Emas, dan Desa Domba.</span></figcaption>
+    </figure>
+    <div class="preview-thumbs" role="group" aria-label="Preview Dua Markas">
+      <button type="button" aria-pressed="true" data-src="/cover-dua-markas.jpg" data-title="Lembah Dua Gerbang" data-cap="Sungai berliku, Pasar Rempah, Arungan Emas, dan Desa Domba." data-cap-en="A winding river, Spice Market, Golden Ford, and Sheep Village."><img src="/cover-dua-markas.jpg" alt="" width="320" height="180" loading="lazy"><span>Lembah Dua Gerbang</span></button>
+      <button type="button" aria-pressed="false" data-src="/preview-lembah.jpg" data-title="Peta Lembah Dua Gerbang" data-title-en="Lembah Dua Gerbang Map" data-cap="Preview peta penuh map pertama: dua markas berseberangan, sungai S di tengah." data-cap-en="Full map preview of the first map: two bases across a winding S river."><img src="/preview-lembah.jpg" alt="" width="320" height="180" loading="lazy"><span data-i18n="thumbMap1">Peta Lembah</span></button>
+      <button type="button" aria-pressed="false" data-src="/cover-delta-muara.jpg" data-title="Delta Muara Kembar" data-cap="Map kedua untuk ruang teman, sungai bercabang dan Pulau Titian." data-cap-en="The second map for friend rooms, a branching river and Titian Island."><img src="/cover-delta-muara.jpg" alt="" width="320" height="180" loading="lazy"><span>Delta Muara Kembar</span></button>
+      <button type="button" aria-pressed="false" data-src="/preview-delta.jpg" data-title="Peta Delta Muara Kembar" data-title-en="Delta Muara Kembar Map" data-cap="Preview peta penuh map kedua: Kampung Nelayan, Pulau Titian, Pasar Muara." data-cap-en="Full map preview of the second map: Fishing Village, Titian Island, Muara Market."><img src="/preview-delta.jpg" alt="" width="320" height="180" loading="lazy"><span data-i18n="thumbMap2">Peta Delta</span></button>
+      <button type="button" aria-pressed="false" data-src="/cover-mini-bos.jpg" data-title="Mini-bos sungai" data-title-en="River mini-boss" data-cap="Kalahkan Hiu Gigi raksasa untuk Palu Kepung dan emas besar. Muncul menit 2:30 di Sarang Selatan." data-cap-en="Defeat the giant Tooth Shark for the Siege Hammer and big gold. Spawns at 2:30 in the Southern Lair."><img src="/cover-mini-bos.jpg" alt="" width="320" height="180" loading="lazy"><span data-i18n="thumbBoss">Mini-bos sungai</span></button>
+    </div>
+  </section>
+
+  <section class="wrap section" id="detail-fakta">
+    <div class="section-head">
+      <div><span class="eyebrow" data-i18n="detailEyebrow">Detail game</span><h2 data-i18n="factsTitle">Detail Dua Markas</h2></div>
+      <p data-i18n="factsLead">Fakta apa adanya: gratis, guest, bot mengisi kubu, angka online manusia asli saja.</p>
+    </div>
+    <div class="fact-grid">
+      <div class="fact"><small>Genre</small><strong data-i18n="factGenre">RTS santai 5 vs 5</strong><span data-i18n="factGenreB">Bukan MOBA, perintah SERANG / BERTAHAN / KAWAL.</span></div>
+      <div class="fact"><small data-i18n="factModeL">Mode main</small><strong>Solo • Matchmaking • Custom</strong><span data-i18n="factModeB">Solo lawan bot, antre manusia, atau ruang teman pakai kode.</span></div>
+      <div class="fact"><small data-i18n="factRoundL">Ronde</small><strong data-i18n="factRound">8 menit</strong><span data-i18n="factRoundB">Rebut Bekal, Kawal dan Bangun, Kepung Markas.</span></div>
+      <div class="fact"><small>Map</small><strong data-i18n="factMaps">2 map organik</strong><span>Lembah Dua Gerbang • Delta Muara Kembar</span></div>
+      <div class="fact"><small data-i18n="factRolesL">Peran</small><strong data-i18n="factRoles">5 peran fisik</strong><span data-i18n="factRolesB">Pendekar, Pemanah, Tombak &amp; Perisai, Pelempar Alat, Medic.</span></div>
+      <div class="fact"><small>Platform</small><strong data-i18n="factPlatform">Browser HP &amp; desktop</strong><span data-i18n="factPlatformB">PWA, unduhan awal ±223 KB, main ±19 MB per jam.</span></div>
+      <div class="fact"><small data-i18n="factPriceL">Harga</small><strong data-i18n="factPrice">Gratis main</strong><span data-i18n="factPriceB">Guest username unik khusus Dua Markas, tanpa daftar.</span></div>
+      <div class="fact"><small>Developer / Uploader</small><strong>Markas Main</strong><span data-i18n="factDevB">Game pertama di rak Markas Main. Rank/guild belum diaktifkan.</span></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="cara-main">
+    <div class="section-head">
+      <div><span class="eyebrow" data-i18n="howEyebrow">Cara main</span><h2 data-i18n="howTitle">Masuk, pilih peran, gas.</h2></div>
+      <p data-i18n="howLead">Tidak perlu daftar untuk main. Bot mengisi kubu supaya ronde tetap jalan walau baru kamu sendiri.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3 data-i18n="step1t">Pilih peran fisik</h3><p data-i18n="step1p">Pendekar, Pemanah, Tombak &amp; Perisai, Pelempar Alat, atau Medic. Semua mulai level 1.</p></div>
+      <div class="step"><div class="step-num">2</div><h3 data-i18n="step2t">Rebut caravan</h3><p data-i18n="step2p">Kawal caravan emas pulang, bangun Barak dan Lumbung, lalu beri perintah SERANG, BERTAHAN, atau KAWAL.</p></div>
+      <div class="step"><div class="step-num">3</div><h3 data-i18n="step3t">Hancurkan kristal</h3><p data-i18n="step3p">Jatuhkan menara dulu, kepung markas lawan, dan selesaikan ronde sebelum 8 menit habis.</p></div>
+    </div>
+  </section>
+<section class="wrap section" id="peran"><div class="section-head"><div><span class="eyebrow" data-i18n="rolesEyebrow">Peran fisik</span><h2 data-i18n="rolesTitle">Lima peran, tanpa sihir.</h2></div><p data-i18n="rolesLead">Semua mulai level 1 dan naik hanya dari aksi sendiri. Sprite asli Tiny Swords, stat persis server, damage tetap tanpa acak.</p></div>
+<div class="role-grid">
+<article class="role-card"><div class="role-head"><div class="role-sprite" style="background-position:-504px -154px" role="img" aria-label="Sprite Pendekar"></div><div><h3 data-i18n="role1name">Pendekar</h3><div class="role-sub" data-i18n="role1sub">Pedang jarak dekat</div></div></div>
+<p data-i18n="role1desc">Pedang jarak dekat, damage per detik tertinggi, harus berani dekat.</p>
+<div class="stat-row"><span data-i18n="statStr">⚔️ Kekuatan</span><div class="track"><div class="fill" style="width:95%"></div></div><em data-i18n="role1dmg">Damage 12/pukul</em></div>
+<div class="stat-row"><span>💨 Agility</span><div class="track"><div class="fill" style="width:64%"></div></div><em data-i18n="role1spd">Kecepatan 100%</em></div>
+<div class="stat-row"><span>🛡️ Defense</span><div class="track"><div class="fill" style="width:71%"></div></div><em>HP 100</em></div>
+<div class="role-meta" data-i18n="role1meta">Jangkauan 86 • Serang tiap 0,42 dtk • DPS 28,6</div>
+<div class="role-skills"><span data-i18n="role1s1">Tebasan Putar</span><span data-i18n="role1s2">Lari Kencang</span><span data-i18n="role1s3">Perban Lapangan</span></div></article>
+<article class="role-card"><div class="role-head"><div class="role-sprite" style="background-position:-1368px -154px" role="img" aria-label="Sprite Pemanah"></div><div><h3 data-i18n="role2name">Pemanah</h3><div class="role-sub" data-i18n="role2sub">Panah jarak jauh</div></div></div>
+<p data-i18n="role2desc">Panah jarak terjauh, HP tipis, jaga jarak dari musuh.</p>
+<div class="stat-row"><span data-i18n="statStr">⚔️ Kekuatan</span><div class="track"><div class="fill" style="width:72%"></div></div><em data-i18n="role2dmg">Damage 13/pukul</em></div>
+<div class="stat-row"><span>💨 Agility</span><div class="track"><div class="fill" style="width:75%"></div></div><em data-i18n="role2spd">Kecepatan 103%</em></div>
+<div class="stat-row"><span>🛡️ Defense</span><div class="track"><div class="fill" style="width:61%"></div></div><em>HP 85</em></div>
+<div class="role-meta" data-i18n="role2meta">Jangkauan 245 • Serang tiap 0,60 dtk • DPS 21,7</div>
+<div class="role-skills"><span data-i18n="role2s1">Hujan Panah</span><span data-i18n="role2s2">Lompat Mundur</span><span data-i18n="role2s3">Panah Berat</span></div></article>
+<article class="role-card"><div class="role-head"><div class="role-sprite" style="background-position:-648px -234px" role="img" aria-label="Sprite Tombak &amp; Perisai"></div><div><h3 data-i18n="role3name">Tombak &amp; Perisai</h3><div class="role-sub" data-i18n="role3sub">Penahan serangan</div></div></div>
+<p data-i18n="role3desc">HP paling tebal dan perisai menahan separuh damage saat skill aktif, gerak paling lambat.</p>
+<div class="stat-row"><span data-i18n="statStr">⚔️ Kekuatan</span><div class="track"><div class="fill" style="width:76%"></div></div><em data-i18n="role3dmg">Damage 11/pukul</em></div>
+<div class="stat-row"><span>💨 Agility</span><div class="track"><div class="fill" style="width:36%"></div></div><em data-i18n="role3spd">Kecepatan 92%</em></div>
+<div class="stat-row"><span>🛡️ Defense</span><div class="track"><div class="fill" style="width:94%"></div></div><em>HP 132</em></div>
+<div class="role-meta" data-i18n="role3meta">Jangkauan 98 • Serang tiap 0,48 dtk • DPS 22,9</div>
+<div class="role-skills"><span data-i18n="role3s1">Sapuan Tombak</span><span data-i18n="role3s2">Maju Perisai</span><span data-i18n="role3s3">Dinding Perisai</span></div></article>
+<article class="role-card"><div class="role-head"><div class="role-sprite" style="background-position:-72px -298px" role="img" aria-label="Sprite Pelempar Alat"></div><div><h3 data-i18n="role4name">Pelempar Alat</h3><div class="role-sub" data-i18n="role4sub">Bom asap &amp; paku</div></div></div>
+<p data-i18n="role4desc">Bom asap dan paku tabur memperlambat musuh dari jarak menengah.</p>
+<div class="stat-row"><span data-i18n="statStr">⚔️ Kekuatan</span><div class="track"><div class="fill" style="width:65%"></div></div><em data-i18n="role4dmg">Damage 12/pukul</em></div>
+<div class="stat-row"><span>💨 Agility</span><div class="track"><div class="fill" style="width:64%"></div></div><em data-i18n="role4spd">Kecepatan 100%</em></div>
+<div class="stat-row"><span>🛡️ Defense</span><div class="track"><div class="fill" style="width:66%"></div></div><em>HP 92</em></div>
+<div class="role-meta" data-i18n="role4meta">Jangkauan 185 • Serang tiap 0,62 dtk • DPS 19,4</div>
+<div class="role-skills"><span data-i18n="role4s1">Bom Asap</span><span data-i18n="role4s2">Lari Kencang</span><span data-i18n="role4s3">Paku Tabur</span></div></article>
+<article class="role-card"><div class="role-head"><div class="role-sprite" style="background-position:-792px -298px" role="img" aria-label="Sprite Medic"></div><div><h3>Medic</h3><div class="role-sub" data-i18n="role5sub">Perban &amp; obat</div></div></div>
+<p data-i18n="role5desc">Perban dan obat menyembuhkan kawan, damage paling kecil.</p>
+<div class="stat-row"><span data-i18n="statStr">⚔️ Kekuatan</span><div class="track"><div class="fill" style="width:63%"></div></div><em data-i18n="role5dmg">Damage 9/pukul</em></div>
+<div class="stat-row"><span>💨 Agility</span><div class="track"><div class="fill" style="width:64%"></div></div><em data-i18n="role5spd">Kecepatan 100%</em></div>
+<div class="stat-row"><span>🛡️ Defense</span><div class="track"><div class="fill" style="width:70%"></div></div><em>HP 98</em></div>
+<div class="role-meta" data-i18n="role5meta">Jangkauan 82 • Serang tiap 0,48 dtk • DPS 18,8</div>
+<div class="role-skills"><span data-i18n="role5s1">Balut Cepat</span><span data-i18n="role5s2">Lari Kencang</span><span data-i18n="role5s3">Rawat Kawan</span></div></article>
+</div><div class="hero-actions"><a class="btn btn-primary" href="/main" data-i18n="rolesPlay">Main Dua Markas</a><a class="btn btn-ghost" href="/" data-i18n="backRack">Kembali ke Rak</a></div></section><section class="wrap section" id="changelog">
+    <div class="section-head">
+      <div><span class="eyebrow">Changelog</span><h2 data-i18n="clTitle">Yang baru di Dua Markas</h2></div>
+      <p data-i18n="clLead">Catatan perubahan nyata, terbaru di atas. Tanpa janji fitur yang belum jalan.</p>
+    </div>
+    <div class="changelog">
+      <div class="cl-row"><div class="cl-date">24 Des 2026<em data-i18n="clTagNew">Baru</em></div><div><h3 data-i18n="cl1t">Mode Solo, Matchmaking, Custom</h3><p data-i18n="cl1p">Lobby tiga mode berikon ilustrasi, preview map saat memilih, pill online manusia asli di landing, katalog, dan detail. Leaderboard bentuk tabel dengan keterangan game tiap baris.</p></div></div>
+      <div class="cl-row"><div class="cl-date">24 Des 2026<em data-i18n="clTagNew">Baru</em></div><div><h3 data-i18n="cl2t">Live di markasmain.web.id</h3><p data-i18n="cl2p">HTTPS, PWA, halaman detail dan submit terpisah, logo dan OG preview. Submit game builder terbuka dengan kurasi manual, rank ditunda.</p></div></div>
+      <div class="cl-row"><div class="cl-date">24 Des 2026<em data-i18n="clTagFix">Perbaikan</em></div><div><h3 data-i18n="cl3t">Username unik dan matchmaking pilih map</h3><p data-i18n="cl3p">Guest dapat username unik khusus Dua Markas, leaderboard segmen rank tertinggi, jam bermain, total main, best rank, dan No. 1 tiap game.</p></div></div>
+      <div class="cl-row"><div class="cl-date">24 Des 2026<em data-i18n="clTagFix">Perbaikan</em></div><div><h3 data-i18n="cl4t">Bos, Balai Penyembuhan, gerak halus</h3><p data-i18n="cl4p">Mini-bos muncul menit 2:30 di Sarang Selatan, Balai Penyembuhan jadi bangunan, bangunan padat tidak bisa ditembus, bot tidak mandek di hutan, peran Medic.</p></div></div>
+      <div class="cl-row"><div class="cl-date">23 Des 2026<em data-i18n="clTagNew">Baru</em></div><div><h3 data-i18n="cl5t">Dua map organik dan monster sungai</h3><p data-i18n="cl5p">Lembah Dua Gerbang dan Delta Muara Kembar simetris, caravan lewat jalur melengkung, monster sungai dan mini-bos Hiu Gigi raksasa.</p></div></div>
+      <div class="cl-row"><div class="cl-date">23 Des 2026<em data-i18n="clTagNew">Baru</em></div><div><h3 data-i18n="cl6t">Ruang teman, ping, replay, tutorial</h3><p data-i18n="cl6p">Kode ruang teman, reconnect dan AFK diambil bot, ping perintah, replay dan statistik, cuaca dan malam, tutorial 60 detik.</p></div></div>
+      <div class="cl-row"><div class="cl-date">23 Des 2026<em data-i18n="clTagFix">Perbaikan</em></div><div><h3 data-i18n="cl7t">Audit keamanan dan keseimbangan</h3><p data-i18n="cl7p">Moderasi chat, token guest, damage tetap tanpa acak, semua mulai level 1 dan naik hanya dari aksi sendiri.</p></div></div>
+    </div>
+    <div class="hero-actions"><a class="btn btn-primary" href="/main" data-i18n="rolesPlay">Main Dua Markas</a><a class="btn btn-ghost" href="/" data-i18n="backRack">Kembali ke Rak</a></div>
+  </section></main><footer class="footer"><div class="wrap">
+<div class="footer-grid">
+ <div class="footer-brand"><img src="/logo-markas-main-192.png" alt="Logo Markas Main" width="56" height="56"><div><h3>Markas Main</h3><p data-i18n="foot1">Basecamp game indie browser dari Indonesia untuk pemain di mana saja. Game pertama: Dua Markas, RTS santai 5 lawan 5.</p></div></div>
+ <div><h3 data-i18n="footPlay">Main</h3><nav><a href="/#rak-game" data-i18n="footShelf">Rak game</a><a href="/game/dua-markas" data-i18n="footDetail">Detail Dua Markas</a><a href="/main" data-i18n="footNow">Main sekarang</a><a href="/#leaderboard">Leaderboard</a></nav></div>
+ <div><h3>Developer</h3><nav><a href="/submit" data-i18n="footSubmit">Submit game</a><a href="/submit" data-i18n="footCuration">Kurasi manual</a><a href="/#rak-game" data-i18n="footInside">Main di dalam Markas Main</a></nav></div>
+ <div><h3 data-i18n="footAbout">Tentang</h3><p data-i18n="foot2">Main sebagai guest dengan username unik khusus Dua Markas. Akun publik, rank musim, dan guild disiapkan tetapi belum diaktifkan.</p></div>
+</div>
+<div class="footer-bottom"><span>© 2026 Markas Main • markasmain.web.id</span><span data-i18n="footCredit">Visual Dua Markas: Tiny Swords by Pixel Frog dan Treasure Hunters.</span></div>
+</div></footer><script>
+(function(){
+ var EN={brandSmall:'INDIE GAME BASECAMP',navGames:'Game Shelf',navSubmit:'Submit a Game',navPlay:'Play Now',
+ heroEyebrow:'Game details',heroLead:'A relaxed 5v5 RTS in your browser. Capture the gold caravan, build your base, destroy the enemy crystal. Bots fill the teams, 8-minute rounds, play as a guest with a unique username for this game only.',
+ chipFree:'Free to play',chipRound:'8-minute rounds',chipMaps:'2 organic maps',heroPlay:'Play Now',heroSubmit:'🧩 Submit Your Game',
+ detailEyebrow:'Game details',detailTitle:'Inside Dua Markas',detailLead:'Two organic maps, a caravan you can steal mid-route, river monsters, and a mini-boss. All roles are physical, no magic.',
+ gal1:'<strong>Lembah Dua Gerbang</strong>A winding river, Spice Market, Golden Ford, and Sheep Village.',
+ gal2:'<strong>Delta Muara Kembar</strong>The second map for friend rooms, a branching river and Titian Island.',
+ gal3:'<strong>River mini-boss</strong>Defeat the giant Tooth Shark for the Siege Hammer and big gold.',
+ howEyebrow:'How to play',howTitle:'Jump in, pick a role, go.',howLead:'No sign-up needed. Bots fill both teams, so a round runs even if you are the only human.',
+ step1t:'Pick a physical role',step1p:'Swordsman, Archer, Spear & Shield, Tool Thrower, or Medic. Everyone starts at level 1.',
+ step2t:'Capture the caravan',step2p:'Escort the gold caravan home, build Barracks and Granary, then order ATTACK, DEFEND, or ESCORT.',
+ step3t:'Destroy the crystal',step3p:'Drop the tower first, besiege the enemy base, and finish before the 8 minutes run out.',
+ rolesEyebrow:'Physical roles',rolesTitle:'Five roles, no magic.',rolesLead:'Everyone starts at level 1 and levels only from their own actions. Real Tiny Swords sprites, exact server stats, fixed damage with no randomness.',
+ statStr:'⚔️ Strength',role1name:'Swordsman',role2name:'Archer',role3name:'Spear & Shield',role4name:'Tool Thrower',rolesPlay:'Play Dua Markas',backRack:'Back to the Shelf',
+ footPlay:'Play',footShelf:'Game shelf',footDetail:'Dua Markas details',footNow:'Play now',footSubmit:'Submit a game',footCuration:'Manual curation',footInside:'Play inside Markas Main',footAbout:'About',footCredit:'Dua Markas visuals: Tiny Swords by Pixel Frog and Treasure Hunters.',foot1:'An indie browser-game basecamp from Indonesia for players everywhere. First game: Dua Markas, a relaxed 5v5 RTS.',foot2:'Play as a guest with a unique username for Dua Markas only. Public accounts, season rank, and guilds are prepared but not yet activated.',
+ role1sub:'Close-range sword',role1desc:'Close-range sword, highest damage per second, must dare to get close.',role1dmg:'Damage 12/hit',role1spd:'Speed 100%',role1meta:'Range 86 • Attack every 0.42s • DPS 28.6',role1s1:'Spinning Slash',role1s2:'Sprint',role1s3:'Field Bandage',
+ role2sub:'Long-range arrows',role2desc:'Longest arrow range, thin HP, keep your distance from enemies.',role2dmg:'Damage 13/hit',role2spd:'Speed 103%',role2meta:'Range 245 • Attack every 0.60s • DPS 21.7',role2s1:'Arrow Rain',role2s2:'Leap Back',role2s3:'Heavy Arrow',
+ role3sub:'Attack blocker',role3desc:'Thickest HP and a shield that blocks half damage while the skill is active, slowest movement.',role3dmg:'Damage 11/hit',role3spd:'Speed 92%',role3meta:'Range 98 • Attack every 0.48s • DPS 22.9',role3s1:'Spear Sweep',role3s2:'Shield Advance',role3s3:'Shield Wall',
+ role4sub:'Smoke bombs & caltrops',role4desc:'Smoke bombs and scattered caltrops slow enemies from mid range.',role4dmg:'Damage 12/hit',role4spd:'Speed 100%',role4meta:'Range 185 • Attack every 0.62s • DPS 19.4',role4s1:'Smoke Bomb',role4s2:'Sprint',role4s3:'Scatter Caltrops',
+ role5sub:'Bandages & medicine',role5desc:'Bandages and medicine heal teammates, smallest damage.',role5dmg:'Damage 9/hit',role5spd:'Speed 100%',role5meta:'Range 82 • Attack every 0.48s • DPS 18.8',role5s1:'Quick Bandage',role5s2:'Sprint',role5s3:'Treat Teammate',jumpPreview:'🖼️ Preview',jumpDetail:'📋 Details',jumpHow:'🎮 How to Play',jumpRoles:'⚔️ Roles',
+ previewTitle:'Look before you play.',gal1b:'A winding river, Spice Market, Golden Ford, and Sheep Village.',thumbMap1:'Lembah Map',thumbMap2:'Delta Map',thumbBoss:'River mini-boss',
+ factsTitle:'Dua Markas Details',factsLead:'Honest facts: free, guest play, bots fill the teams, online counts are real humans only.',
+ factGenre:'Relaxed 5v5 RTS',factGenreB:'Not a MOBA, order ATTACK / DEFEND / ESCORT.',factModeL:'Game modes',factModeB:'Solo vs bots, queue with humans, or a friend room with a code.',
+ factRoundL:'Round',factRound:'8 minutes',factRoundB:'Grab Supplies, Escort and Build, Besiege the Base.',factMaps:'2 organic maps',
+ factRolesL:'Roles',factRoles:'5 physical roles',factRolesB:'Swordsman, Archer, Spear & Shield, Tool Thrower, Medic.',
+ factPlatform:'Phone & desktop browser',factPlatformB:'PWA, about 223 KB first download, about 19 MB per hour of play.',
+ factPriceL:'Price',factPrice:'Free to play',factPriceB:'Guest unique username for Dua Markas only, no sign-up.',
+ factDevB:'The first game on the Markas Main shelf. Rank/guild not yet activated.',
+ clTitle:'What is new in Dua Markas',clLead:'Real change notes, newest first. No promises of features that do not run yet.',clTagNew:'New',clTagFix:'Fix',
+ cl1t:'Solo, Matchmaking, Custom modes',cl1p:'Three illustrated lobby modes, map preview while choosing, real-human online pill on landing, catalog, and details. Leaderboard as a table naming the game on every row.',
+ cl2t:'Live at markasmain.web.id',cl2p:'HTTPS, PWA, separate detail and submit pages, logo and OG preview. Builder game submission is open with manual curation, rank postponed.',
+ cl3t:'Unique username and map-choice matchmaking',cl3p:'Guests get a unique username for Dua Markas only, leaderboard segments for highest rank, play time, total games, best rank, and No. 1 per game.',
+ cl4t:'Boss, Healing Hall, smooth movement',cl4p:'The mini-boss spawns at 2:30 in the Southern Lair, the Healing Hall is a building, buildings are solid, bots no longer get stuck in the forest, Medic role.',
+ cl5t:'Two organic maps and river monsters',cl5p:'Symmetric Lembah Dua Gerbang and Delta Muara Kembar, caravans on curved trails, river monsters and the giant Tooth Shark mini-boss.',
+ cl6t:'Friend rooms, pings, replay, tutorial',cl6p:'Friend room codes, reconnect with AFK bot takeover, command pings, replay and stats, weather and night, 60-second tutorial.',
+ cl7t:'Security audit and balance',cl7p:'Chat moderation, guest tokens, fixed damage with no randomness, everyone starts at level 1 and levels only from their own actions.'};
+ var els=[].slice.call(document.querySelectorAll('[data-i18n]'));
+ els.forEach(function(el){el.dataset.idHtml=el.innerHTML});
+ function apply(lang){document.documentElement.lang=lang;document.title=lang==='en'?'Dua Markas — Game Details | Markas Main':'Dua Markas — Detail Game | Markas Main';
+  els.forEach(function(el){var k=el.dataset.i18n;el.innerHTML=(lang==='en'&&EN[k])?EN[k]:el.dataset.idHtml});
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false')});
+  try{localStorage.setItem('mm-lang',lang)}catch(e){}}
+ document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.lang)})});
+ var saved='';try{saved=localStorage.getItem('mm-lang')||''}catch(e){}
+ apply(saved||((navigator.language||'id').toLowerCase().indexOf('en')===0?'en':'id'));
+ function refreshOnline(){fetch('/api/games').then(function(r){return r.json()}).then(function(j){
+  document.getElementById('dmOnlineNum').textContent=j.duaMarkasOnline||0;
+  document.getElementById('dmOnlineLabel').textContent=document.documentElement.lang==='en'?'online now':'online sekarang';
+ }).catch(function(){})}
+ document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',refreshOnline)});
+ refreshOnline();setInterval(refreshOnline,20000);
+})();
+</script><script>
+(function(){
+ var img=document.getElementById('pvImg'),cap=document.getElementById('pvCap');
+ var btns=[].slice.call(document.querySelectorAll('.preview-thumbs button'));
+ if(!img||!cap||!btns.length)return;
+ var cur=btns[0];
+ function show(b){cur=b;var en=document.documentElement.lang==='en';
+  img.src=b.dataset.src;
+  cap.innerHTML='<strong>'+((en&&b.dataset.titleEn)?b.dataset.titleEn:b.dataset.title)+'</strong>'+((en&&b.dataset.capEn)?b.dataset.capEn:b.dataset.cap);
+  btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});}
+ btns.forEach(function(b){b.addEventListener('click',function(){show(b)})});
+ document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){show(cur)},0)})});
+ show(cur);
+})();
+</script></body></html>

@@ -1,0 +1,9 @@
+.git
+shot-*.png
+*.bak
+*.bak-*
+__pycache__
+*.pyc
+*.log
+.env
+.env.*

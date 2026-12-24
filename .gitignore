@@ -1,0 +1,38 @@
+# Binary hasil build dan backup — jangan masuk repo
+/game
+/game.exe
+*.bak
+*.bak-*
+*.exe
+*.test
+*.out
+
+# Screenshot dan hasil uji visual
+shot-*.png
+*.log
+
+# Cache Python
+__pycache__/
+*.pyc
+
+# Rahasia dan lingkungan lokal
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.session
+
+# Metadata sinkron snapshot GitHub
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+
+# Paket aset mentah pihak ketiga — jangan masuk repo (lisensi Tiny Swords)
+.tiny-swords-raw/
+tiny-swords*.zip
+*Tiny Swords (Free Pack)*/

@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Markas Main — Basecamp Game Indie Browser | Indie Browser Games</title>
+<meta name="description" content="Markas Main adalah basecamp game indie browser dari Indonesia untuk pemain di mana saja. Main Dua Markas, RTS santai 5 lawan 5, atau submit game kamu. Indie browser games, play right away.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#101b0d">
+<link rel="canonical" href="https://markasmain.web.id/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Markas Main">
+<meta property="og:title" content="Markas Main — Basecamp Game Indie Browser | Indie Browser Games">
+<meta property="og:description" content="Markas Main adalah basecamp game indie browser dari Indonesia untuk pemain di mana saja. Main Dua Markas, RTS santai 5 lawan 5, atau submit game kamu. Indie browser games, play right away.">
+<meta property="og:url" content="https://markasmain.web.id/">
+<meta property="og:image" content="https://markasmain.web.id/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Markas Main dan Dua Markas, RTS santai 5 lawan 5">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Markas Main — Basecamp Game Indie Browser | Indie Browser Games">
+<meta name="twitter:description" content="Markas Main adalah basecamp game indie browser dari Indonesia untuk pemain di mana saja. Main Dua Markas, RTS santai 5 lawan 5, atau submit game kamu. Indie browser games, play right away.">
+<meta name="twitter:image" content="https://markasmain.web.id/og-preview.jpg">
+<link rel="preload" as="image" href="/cover-dua-markas.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Markas Main","url":"https://markasmain.web.id/","inLanguage":["id","en"],"description":"Indie browser-game basecamp from Indonesia for players everywhere."},{"@type":"VideoGame","name":"Dua Markas","url":"https://markasmain.web.id/game/dua-markas","genre":["RTS","Strategy"],"gamePlatform":"Web browser","playMode":"MultiPlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":10},"inLanguage":["id","en"],"isAccessibleForFree":true,"image":"https://markasmain.web.id/cover-dua-markas.jpg"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/logo-markas-main-192.png">
+<link rel="apple-touch-icon" href="/logo-markas-main-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+<style>
+:root{
+  --bg:#101b0d;--bg2:#16240f;--panel:#1d2b16;--panel2:#24351b;
+  --ink:#f7ecd2;--muted:#cfc09c;--dim:#a8946f;--gold:#e8b64c;--gold2:#f7d774;
+  --line:rgba(232,182,76,.28);--line2:rgba(247,236,210,.13);
+  --green:#7bc96f;--blue:#5ea8ff;--red:#ff7a6b;--shadow:0 24px 60px rgba(0,0,0,.38);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:
+  radial-gradient(900px 520px at 12% -8%,rgba(232,182,76,.17),transparent 62%),
+  radial-gradient(820px 520px at 92% 4%,rgba(94,168,255,.12),transparent 60%),
+  linear-gradient(180deg,#13200e 0%,var(--bg) 42%,#0c150a 100%);
+  color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1180px,calc(100% - 36px));margin-inline:auto}
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(16,27,13,.82);border-bottom:1px solid var(--line2)}
+.topbar-in{min-height:68px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:900;letter-spacing:.04em}
+.brand-mark{width:42px;height:42px;border-radius:12px;display:block;object-fit:cover;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+.brand small{display:block;color:var(--dim);font-size:11px;letter-spacing:.16em;font-weight:800}
+.brand span{font-size:18px;line-height:1.05}
+.nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+.nav a{text-decoration:none;color:var(--muted);font-weight:700;font-size:14px;padding:10px 12px;border-radius:999px}
+.nav a:hover{background:rgba(247,236,210,.08);color:var(--ink)}
+.nav a.btn-primary{color:#2a1c0e}
+.lang{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;margin-left:4px}
+.lang button{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:900;font-size:13px;padding:10px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#2a1c0e}
+.global-line{color:var(--dim);font-weight:750;font-size:14px;margin-top:16px}
+.nav a.btn-primary:hover{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1c0e}
+.btn{appearance:none;border:1px solid transparent;border-radius:999px;padding:12px 18px;font:inherit;font-weight:900;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;transition:transform .16s ease,background .16s ease,border-color .16s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1c0e;box-shadow:0 12px 28px rgba(232,182,76,.24),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-ghost{background:rgba(247,236,210,.07);border-color:var(--line2);color:var(--ink)}
+.btn-submit{background:rgba(232,182,76,.16);border:2px solid var(--gold);color:var(--gold2);box-shadow:0 10px 24px rgba(232,182,76,.16)}
+.btn-submit:hover{background:rgba(232,182,76,.28);color:#fff3cf}
+.nav a.nav-submit{color:var(--gold2);border:1px solid var(--line);font-weight:900}
+.hero-meta{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-top:18px}
+.hero-meta .global-line{margin-top:0}
+.online-pill{display:inline-flex;align-items:center;gap:8px;margin:0;padding:8px 14px 8px 11px;border-radius:999px;background:rgba(123,201,111,.13);border:1px solid rgba(123,201,111,.45);color:#dff3d4;font-weight:850;font-size:14px;line-height:1;white-space:nowrap;backdrop-filter:blur(8px)}
+.online-pill .dot{width:9px;height:9px;border-radius:50%;background:#7fc96b;box-shadow:0 0 0 0 rgba(127,201,107,.45);flex:0 0 auto;animation:onlinePulse 2s infinite}
+.online-pill strong{font-size:17px;font-variant-numeric:tabular-nums}
+@keyframes onlinePulse{0%{box-shadow:0 0 0 0 rgba(127,201,107,.45)}70%{box-shadow:0 0 0 7px rgba(127,201,107,0)}100%{box-shadow:0 0 0 0 rgba(127,201,107,0)}}
+.online-pill.cover{position:absolute;top:14px;right:14px;padding:7px 11px 7px 9px;font-size:12.5px;background:rgba(20,34,15,.88)}
+.online-pill.cover strong{font-size:14px}
+@media(prefers-reduced-motion:reduce){.online-pill .dot{animation:none}}
+.uploader-line{color:var(--muted);font-size:13px;font-weight:750;margin-top:5px;line-height:1.5}
+.uploader-line strong{color:var(--ink)}
+.builder-band{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border:1px solid var(--line);border-radius:20px;padding:20px 22px;background:linear-gradient(135deg,rgba(58,40,17,.66),rgba(29,43,22,.78))}
+.builder-band h2{font-size:26px;margin:4px 0 6px}.builder-band p{margin:0;color:var(--muted);line-height:1.55;max-width:720px}.builder-band .btn{margin-left:auto;padding:15px 22px}
+.rank-strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--line2);border-radius:16px;padding:14px 18px;background:rgba(247,236,210,.04)}
+.rank-strip strong{font-size:16px}.rank-strip p{margin:0;color:var(--muted);font-size:14px;line-height:1.5;flex:1 1 320px}.rank-strip .btn{padding:9px 14px;font-size:14px}
+.btn[disabled]{cursor:not-allowed;opacity:.58;transform:none}
+.hero{padding:54px 0 34px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr);gap:34px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--gold2);font-size:12px;font-weight:900;letter-spacing:.17em;text-transform:uppercase}
+.eyebrow:before{content:"";width:34px;height:2px;background:var(--gold);border-radius:2px}
+h1{font-size:clamp(42px,6.2vw,76px);line-height:.98;letter-spacing:-.045em;margin:18px 0 20px;max-width:720px}
+h1 em{font-style:normal;color:var(--gold2)}
+.lead{color:var(--muted);font-size:clamp(17px,2vw,20px);line-height:1.65;max-width:650px;margin:0}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.hero-actions .btn-ghost{border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:5px;padding-inline:8px}
+.hero-actions .btn{padding:15px 22px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px;max-width:650px}
+.stat{background:rgba(247,236,210,.055);border:1px solid var(--line2);border-radius:16px;padding:15px 16px}
+.stat strong{display:block;font-size:24px;line-height:1;color:var(--ink)}
+.stat span{display:block;color:var(--dim);font-size:13px;line-height:1.35;margin-top:7px;font-weight:700}
+.hero-visual{position:relative}
+.hero-frame{border-radius:28px;overflow:hidden;border:1px solid rgba(232,182,76,.38);box-shadow:var(--shadow);background:#22351a}
+.hero-frame img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 38%}
+.hero-caption{position:absolute;left:18px;right:18px;bottom:18px;display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:18px;background:rgba(24,17,8,.86);border:1px solid rgba(232,182,76,.34);backdrop-filter:blur(12px)}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 6px rgba(123,201,111,.16);flex:0 0 auto}
+.hero-caption strong{display:block;font-size:16px}
+.hero-caption span{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.4}
+.hero-caption a{margin-left:auto;flex:0 0 auto}
+.section{padding:34px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:22px;margin-bottom:20px}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.035em;margin:8px 0 0}
+.section-head p{color:var(--muted);line-height:1.6;margin:0;max-width:520px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.search{flex:1 1 280px;display:flex;align-items:center;gap:10px;background:rgba(247,236,210,.06);border:1px solid var(--line2);border-radius:999px;padding:0 16px;min-height:50px}
+.search svg{flex:0 0 auto;color:var(--dim)}
+.search input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-weight:700}
+.search input::placeholder{color:var(--dim)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line2);background:rgba(247,236,210,.055);color:var(--muted);border-radius:999px;padding:11px 15px;font:inherit;font-weight:850;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#2a1c0e}
+.rack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{overflow:hidden;border-radius:var(--radius);background:linear-gradient(180deg,rgba(247,236,210,.075),rgba(247,236,210,.035));border:1px solid var(--line2);box-shadow:0 18px 42px rgba(0,0,0,.24)}
+.card[hidden]{display:none}
+.card-cover{position:relative;background:#22351a}
+.card-cover img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.badge{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border-radius:999px;background:rgba(20,34,15,.88);border:1px solid rgba(123,201,111,.45);color:#dff3d8;font-size:12px;font-weight:900;letter-spacing:.04em;backdrop-filter:blur(8px)}
+.badge:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.card-body{padding:22px}
+.card-top{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.card h3{font-size:28px;letter-spacing:-.025em;margin:0}
+.genre{color:var(--gold2);font-weight:850;font-size:13px;margin-top:6px}
+.price{flex:0 0 auto;border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:7px 10px;font-size:12px;font-weight:900}
+.card p{color:var(--muted);line-height:1.65;margin:15px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.tag{font-size:12px;font-weight:800;color:var(--muted);background:rgba(247,236,210,.07);border:1px solid var(--line2);padding:7px 9px;border-radius:999px}
+.card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:21px}
+.card-actions .btn{flex:1 1 170px}
+.placeholder{border-style:dashed;border-color:rgba(232,182,76,.34);background:
+  radial-gradient(420px 240px at 50% 0%,rgba(232,182,76,.09),transparent 65%),
+  linear-gradient(180deg,rgba(247,236,210,.045),rgba(247,236,210,.02))}
+.empty-cover{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:28px;background:
+  linear-gradient(rgba(247,236,210,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(247,236,210,.045) 1px,transparent 1px),
+  #182713;background-size:34px 34px}
+.empty-mark{width:76px;height:76px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;border:1px dashed rgba(232,182,76,.55);color:var(--gold2);background:rgba(42,28,14,.55);font-size:34px;font-weight:900}
+.empty-cover strong{font-size:20px}
+.empty-cover span{display:block;color:var(--dim);line-height:1.55;margin-top:8px;max-width:390px}
+.empty-state{display:none;border:1px dashed var(--line);border-radius:18px;padding:26px;text-align:center;color:var(--muted);line-height:1.6}
+.empty-state.show{display:block}
+.gallery{display:grid;grid-template-columns:1.25fr .875fr .875fr;gap:16px}
+.shot{margin:0;overflow:hidden;border-radius:20px;border:1px solid var(--line2);background:var(--panel)}
+.shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.shot figcaption{padding:14px 16px;color:var(--muted);line-height:1.5;font-size:14px}
+.shot figcaption strong{color:var(--ink);display:block;font-size:15px;margin-bottom:3px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.step{border:1px solid var(--line2);background:rgba(247,236,210,.05);border-radius:20px;padding:22px}
+.step-num{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(232,182,76,.14);border:1px solid var(--line);color:var(--gold2);font-weight:950;margin-bottom:16px}
+.step h3{margin:0 0 9px;font-size:19px}
+.step p{margin:0;color:var(--muted);line-height:1.65}
+.social{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.72fr);gap:22px;align-items:stretch;border:1px solid var(--line);border-radius:26px;padding:28px;background:
+  radial-gradient(560px 300px at 0% 0%,rgba(232,182,76,.13),transparent 62%),
+  linear-gradient(135deg,rgba(58,40,17,.72),rgba(29,43,22,.82));box-shadow:var(--shadow)}
+.social h2{margin-top:8px}
+.social p{color:var(--muted);line-height:1.7;max-width:680px}
+.social-panel{border:1px solid var(--line2);background:rgba(12,21,10,.48);border-radius:20px;padding:20px}
+.social-row{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid var(--line2)}
+.social-row:last-of-type{border-bottom:0}
+.social-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(247,236,210,.07);border:1px solid var(--line2);color:var(--gold2);flex:0 0 auto}
+.social-row strong{display:block}
+.social-row span{display:block;color:var(--dim);font-size:13px;line-height:1.45;margin-top:2px}
+.status{margin-left:auto;flex:0 0 auto;color:var(--gold2);border:1px solid var(--line);border-radius:999px;padding:6px 9px;font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
+.lb-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.lb-table-wrap{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(180deg,rgba(58,40,17,.55),rgba(18,28,14,.72));box-shadow:var(--shadow)}
+.lb-table{width:100%;border-collapse:collapse;font-size:15px}
+.lb-table th{font-size:11.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;color:var(--gold2);text-align:left;padding:13px 18px;background:rgba(232,182,76,.1);border-bottom:1px solid var(--line)}
+.lb-table td{padding:12px 18px;border-bottom:1px solid rgba(247,236,210,.09);vertical-align:middle}
+.lb-table tbody tr:last-child td{border-bottom:0}
+.lb-table tbody tr{transition:background .15s}
+.lb-table tbody tr:hover{background:rgba(247,236,210,.05)}
+.lb-table tr.lb-top{background:linear-gradient(90deg,rgba(232,182,76,.16),rgba(232,182,76,.03))}
+.lb-table tr.dim{opacity:.38}
+.lb-table .lb-seg-name{font-weight:850;white-space:nowrap}
+.lb-game{display:block;margin:3px 0 0 35px;font-size:12px;font-weight:800;color:var(--gold2);white-space:nowrap}
+.lb-table td:nth-child(1){width:30%}.lb-table td:nth-child(2){width:30%}.lb-table td:nth-child(3){width:40%}
+.lb-table .lb-champ{font-weight:950;white-space:nowrap}
+.lb-table .lb-result{text-align:right;color:var(--muted);font-weight:750}
+.lb-table th.lb-result{text-align:right}
+.lb-ico{display:inline-block;width:26px;height:26px;vertical-align:-7px;margin-right:9px;background:url(/lb-icons.png) 0 0/208px 26px no-repeat;image-rendering:pixelated}
+.lb-ico.i-medal{background-position:-26px 0}.lb-ico.i-crown{background-position:-104px 0}.lb-ico.i-star{background-position:-130px 0}
+.lb-emo{display:inline-block;width:26px;text-align:center;margin-right:9px;font-size:19px;vertical-align:-3px}
+.lb-note{color:var(--dim);line-height:1.65;margin:14px 0 0;font-size:14.5px}
+.submit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.72fr);gap:22px;align-items:start}
+.submit-card{border:1px solid var(--line);border-radius:26px;padding:26px;background:linear-gradient(160deg,rgba(58,40,17,.55),rgba(29,43,22,.78));box-shadow:var(--shadow)}
+.submit-card label{display:block;font-weight:850;font-size:14px;margin:16px 0 7px}
+.submit-card label:first-of-type{margin-top:6px}
+.submit-card input,.submit-card select,.submit-card textarea{width:100%;border:1px solid var(--line2);background:rgba(12,21,10,.6);color:var(--ink);border-radius:13px;padding:13px 14px;font:inherit}
+.submit-card textarea{min-height:92px;resize:vertical}
+.submit-card input[disabled],.submit-card select[disabled],.submit-card textarea[disabled]{opacity:.55}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hint{color:var(--dim);font-size:13px;line-height:1.55;margin-top:6px}
+.notice{border:1px solid var(--line);background:rgba(232,182,76,.1);border-radius:15px;padding:14px 16px;line-height:1.6;color:var(--muted)}
+.notice strong{color:var(--gold2)}
+.msgbox{display:none;border-radius:14px;padding:13px 15px;line-height:1.6;margin-top:16px;overflow-wrap:anywhere}
+.msgbox.show{display:block}.msgbox.ok{background:rgba(123,201,111,.14);border:1px solid rgba(123,201,111,.45)}
+.msgbox.err{background:rgba(255,122,107,.13);border:1px solid rgba(255,122,107,.45)}
+.checkline{display:flex;gap:10px;align-items:flex-start;font-weight:700!important;line-height:1.55}
+.checkline input{width:auto;margin-top:3px}
+.cover-preview{display:none;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:15px;border:1px solid var(--line2);margin-top:10px}
+.cover-preview.show{display:block}
+.player{display:none;margin-top:22px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#0c150a;box-shadow:var(--shadow)}
+.player.show{display:block}
+.player-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--line2)}
+.player-head strong{font-size:19px}.player-head span{color:var(--dim);font-size:13px}
+.player-head .spacer{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.player iframe{width:100%;height:min(78vh,720px);border:0;background:#000;display:block}
+.hp-only{display:none}
+@media(max-width:900px){.submit-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.frow{grid-template-columns:1fr}.submit-card{padding:20px}.player iframe{height:72vh}}
+.footer{padding:44px 0 30px;color:var(--dim);border-top:1px solid var(--line2);margin-top:44px;background:rgba(0,0,0,.16)}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:30px;line-height:1.65;font-size:14px}
+.footer-brand{display:flex;gap:14px;align-items:flex-start}.footer-brand img{width:56px;height:56px;border-radius:16px;flex:0 0 auto}
+.footer h3{color:var(--ink);font-size:15px;margin:2px 0 12px;letter-spacing:.04em}.footer p{margin:0}
+.footer nav{display:grid;gap:9px}.footer a{color:var(--muted);text-decoration:none;font-weight:700}.footer a:hover{color:var(--gold2)}
+.footer-bottom{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line2);margin-top:34px;padding-top:20px;font-size:13px;line-height:1.6}
+@media(max-width:820px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr}.footer-bottom{display:grid}}
+:focus-visible{outline:3px solid rgba(247,215,116,.75);outline-offset:3px}
+@media (max-width:900px){
+  .nav a:not(.btn):not(.nav-submit){display:none}
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  .hero-visual{order:2}
+  .rack,.social{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr}
+  .shot:first-child{grid-column:1/-1}
+  .steps{grid-template-columns:1fr}
+  .section-head{display:block}
+  .section-head p{margin-top:12px}
+}
+@media (max-width:560px){
+  .wrap{width:min(100% - 24px,1180px)}
+  .topbar-in{min-height:62px;gap:10px}
+  .brand small{display:none}
+  .brand span{font-size:15px;white-space:nowrap}
+  .lang button{padding:8px 9px}
+  .nav .btn{white-space:nowrap}
+  .brand-mark{width:38px;height:38px}
+  .nav .btn{padding:10px 13px;font-size:14px}
+  .topbar-in{gap:7px}.brand{gap:8px}.brand-mark{width:34px;height:34px}.brand span{font-size:14px}
+  .nav{gap:5px}.nav a.nav-submit{padding:8px 9px;font-size:12px;white-space:nowrap}.lang button{padding:7px 7px;font-size:12px}
+  .nav .btn{display:none}
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr}.hero-actions .btn{padding:14px 10px;font-size:15px}.hero-actions .btn-submit{grid-column:1/-1}
+  .builder-band{padding:18px}.builder-band .btn{margin-left:0;width:100%}
+  .rank-strip{padding:13px 15px}.rank-strip .btn{width:100%}
+  .hero{padding-top:28px;gap:24px}
+  h1{font-size:43px}
+  .stats{grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{padding:12px}
+  .stat strong{font-size:19px;white-space:nowrap}
+  .stat span{font-size:11px}
+  .hero-caption{align-items:flex-start}
+  .hero-caption a{display:none}
+  .gallery{grid-template-columns:1fr}
+  .shot:first-child{grid-column:auto}
+  .card-body,.social{padding:20px}
+  .card-top{display:block}
+  .price{display:inline-block;margin-top:12px}
+  .toolbar{display:block}
+  .filters{margin-top:10px}
+  .chip{flex:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+.lb-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.lb-tabs::-webkit-scrollbar{display:none}.lb-tabs .chip{white-space:nowrap;flex:0 0 auto}
+@media(max-width:560px){
+ #leaderboard{padding:18px 0}
+ #leaderboard .section-head{margin-bottom:10px}
+ #leaderboard h2{font-size:24px}
+ #leaderboard .section-head p{font-size:13px;line-height:1.45;margin-top:8px}
+ .lb-tabs{gap:6px;margin-bottom:10px}
+ .lb-tabs .chip{padding:7px 10px;font-size:12px}
+ .lb-table{font-size:12.5px}
+ .lb-table th{padding:9px 10px;font-size:10px}
+ .lb-table td{padding:9px 10px}
+ .lb-ico{width:20px;height:20px;background-size:160px 20px;margin-right:6px;vertical-align:-5px}
+ .lb-ico.i-medal{background-position:-20px 0}.lb-ico.i-crown{background-position:-80px 0}.lb-ico.i-star{background-position:-100px 0}
+ .lb-emo{width:20px;font-size:15px;margin-right:6px}
+ .lb-table .lb-seg-name{white-space:normal}
+ .lb-game{margin-left:26px;font-size:11px}
+ .lb-table .lb-champ{font-size:12px}
+ .lb-note{font-size:12px;line-height:1.5;margin-top:10px}
+}
+.page-hero{padding:38px 0 8px}.page-hero h1{font-size:clamp(38px,6vw,64px)}
+.role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/" aria-label="Markas Main, halaman utama">
+      <img class="brand-mark" src="/logo-markas-main-192.png" alt="" width="42" height="42">
+      <span><small data-i18n="brandSmall">BASECAMP GAME INDIE</small>Markas Main</span>
+    </a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#rak-game" data-i18n="navGames">Rak Game</a>
+      <a href="/game/dua-markas" data-i18n="navHow">Cara Main</a>
+      <a href="#leaderboard" data-i18n="navLb">Leaderboard</a>
+      <a class="nav-submit" href="/submit" data-i18n="navSubmit">Submit Game</a>
+      <span class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-lang="id" aria-pressed="true">ID</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
+      <a class="btn btn-primary" href="/main" data-i18n="navPlay">Main Sekarang</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <span class="eyebrow" data-i18n="heroEyebrow">Basecamp game indie</span>
+      <h1 data-i18n="heroTitle">Satu basecamp. Game kecil yang <em>langsung dimainkan.</em></h1>
+      <p class="lead" data-i18n="heroLead">Markas Main adalah rak game browser buatan indie dari Indonesia, untuk pemain di mana saja. Awal ini baru ada satu game, <strong>Dua Markas</strong>. Game berikutnya belum ada, jadi slotnya dibiarkan kosong dan jujur.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/main" data-i18n="heroPlay">Main Dua Markas</a>
+        <a class="btn btn-submit" href="/submit" data-i18n="heroSubmit">🧩 Submit Game Developer</a>
+        <a class="btn btn-ghost" href="#rak-game" data-i18n="heroRack">Lihat Rak Game</a>
+      </div>
+      <div class="hero-meta">
+        <p class="global-line" data-i18n="globalLine">🌏 Dari Indonesia, untuk pemain di mana saja</p>
+        <p class="online-pill" title="Dihitung dari sesi yang benar-benar sedang main"><span class="dot" aria-hidden="true"></span><strong id="totalOnlineNum">–</strong><span class="online-label">online sekarang</span></p>
+      </div>
+      <div class="stats" aria-label="Isi basecamp saat ini">
+        <div class="stat"><strong id="statPlayableCount">1</strong><span data-i18n="statPlayable">game bisa dimainkan</span></div>
+        <div class="stat"><strong>0</strong><span data-i18n="statNext">game berikutnya</span></div>
+        <div class="stat"><strong data-i18n="statGuestName">Tamu</strong><span data-i18n="statGuest">main tanpa daftar</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-frame">
+        <img src="/cover-dua-markas.jpg" alt="Peta Lembah Dua Gerbang di game Dua Markas" width="1280" height="720">
+      </div>
+      <div class="hero-caption">
+        <span class="dot" aria-hidden="true"></span>
+        <div><strong data-i18n="heroCapTitle">Dua Markas bisa dimainkan sekarang</strong><span data-i18n="heroCapSub">RTS santai 5 lawan 5, bot mengisi kubu, ronde 8 menit.</span></div>
+        <a class="btn btn-primary" href="/main" data-i18n="heroCapPlay">Main</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="rak-game">
+    <div class="section-head">
+      <div><span class="eyebrow" data-i18n="rackEyebrow">Rak game</span><h2 data-i18n="rackTitle">Game di basecamp</h2></div>
+      <p data-i18n="rackLead">Seperti etalase game indie: pilih kartu, baca ringkasannya, lalu main langsung di browser. Tidak ada angka pemain atau rating karangan.</p>
+    </div>
+
+    <div class="toolbar">
+      <label class="search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Cari game di rak..." data-i18n-ph="searchPh" autocomplete="off">
+      </label>
+      <div class="filters" aria-label="Saring game">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll" data-i18n="lbAll">Semua</button>
+        <button class="chip" type="button" data-filter="playable" aria-pressed="false" data-i18n="filterPlayable">Bisa dimainkan</button>
+        <button class="chip" type="button" data-filter="empty" aria-pressed="false" data-i18n="filterEmpty">Belum ada</button>
+      </div>
+    </div>
+
+    <div class="rack" id="rack">
+      <article class="card" data-status="playable" data-search="dua markas rts santai strategi caravan kristal bot ruang kode">
+        <div class="card-cover">
+          <img src="/cover-dua-markas.jpg" alt="Cover Dua Markas, peta sungai dan dua markas" width="1280" height="720">
+          <span class="badge" data-i18n="badgePlayable">Bisa dimainkan</span>
+          <span class="online-pill cover" title="Manusia asli di ronde Dua Markas, bot tidak dihitung"><span class="dot" aria-hidden="true"></span><strong id="dmOnlineNum">–</strong><span class="online-label">online sekarang</span></span>
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <div><h3>Dua Markas</h3><div class="genre" data-i18n="dmGenre">RTS santai · Browser · 5 lawan 5</div><div class="uploader-line">Developer / Uploader: <strong>Markas Main</strong></div></div>
+            <span class="price" data-i18n="dmPrice">Gratis main</span>
+          </div>
+          <p data-i18n="dmDesc">Pimpin satu dari lima peran fisik, rebut caravan emas, bangun markas, lalu hancurkan kristal lawan. Pekerja dan pasukan berjalan semi-otomatis, jadi fokusnya strategi, bukan klik tanpa henti.</p>
+          <div class="tags"><span class="tag" data-i18n="tagMaps">2 map organik</span><span class="tag" data-i18n="tagRoom">Ruang kode teman</span><span class="tag" data-i18n="tagRound">Ronde 8 menit</span><span class="tag" data-i18n="tagDevices">HP &amp; desktop</span><span class="tag">Guest</span></div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="/main" data-i18n="cardPlay">Main Sekarang</a>
+            <a class="btn btn-ghost" href="/game/dua-markas" data-i18n="cardDetail">Lihat Detail</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card placeholder" data-status="empty" data-search="game berikutnya belum ada slot kosong">
+        <div class="empty-cover">
+          <div>
+            <div class="empty-mark" aria-hidden="true">?</div>
+            <strong data-i18n="emptyTitle">Slot game berikutnya masih kosong</strong>
+            <span data-i18n="emptySub">Belum ada judul, genre, atau tanggal rilis. Kartu ini hanya penanda rak berikutnya.</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <div><h3 data-i18n="nextTitle">Game Berikutnya</h3><div class="genre" data-i18n="nextGenre">Belum ada</div></div>
+            <span class="price" data-i18n="nextPrice">Belum rilis</span>
+          </div>
+          <p data-i18n="nextDesc">Untuk awal ini Markas Main hanya berisi Dua Markas. Builder bisa submit lewat halaman Submit Game. Kartu game berikutnya hanya terisi sesudah kurasi manual menyetujui kiriman asli.</p>
+          <div class="tags"><span class="tag" data-i18n="tagEmpty">Slot kosong</span><span class="tag" data-i18n="tagNoDate">Tanpa janji tanggal</span></div>
+          <div class="card-actions">
+            <a class="btn btn-submit" href="/submit" data-i18n="nextSubmit">🧩 Isi Slot Ini — Submit Game</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="empty-state" id="emptyState" data-i18n="noMatch">Tidak ada kartu yang cocok. Coba kata lain, atau pilih saringan Semua.</div>
+  </section>
+
+
+
+  <section class="wrap section" style="padding-top:0" aria-label="Untuk developer">
+    <div class="builder-band">
+      <div><span class="eyebrow" data-i18n="builderEyebrow">Untuk developer</span>
+      <h2 data-i18n="builderTitle">Punya game browser? Submit ke Markas Main.</h2>
+      <p data-i18n="builderLead">Cukup kirim link main dan screenshot, tanpa setor kode. Sesudah kurasi manual, game kamu dimainkan di dalam Markas Main.</p></div>
+      <a class="btn btn-submit" href="/submit" data-i18n="builderBtn">🧩 Submit Game Developer</a>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Pemain game builder">
+    <div class="player" id="gamePlayer">
+      <div class="player-head">
+        <div><strong id="playerTitle">Game</strong><br><span id="playerMeta"></span></div>
+        <div class="spacer">
+          <a class="btn btn-ghost" id="playerOriginal" href="#" target="_blank" rel="noopener noreferrer" data-i18n="playerOriginal">Buka Aslinya</a>
+          <button class="btn btn-ghost" id="playerFull" type="button" data-i18n="playerFull">Layar Penuh</button>
+          <button class="btn btn-primary" id="playerClose" type="button" data-i18n="playerClose">Tutup</button>
+        </div>
+      </div>
+      <iframe id="playerFrame" title="Game builder di Markas Main" sandbox="allow-scripts allow-same-origin allow-pointer-lock" allow="fullscreen; gamepad" referrerpolicy="no-referrer"></iframe>
+    </div>
+  </section>
+
+  <section class="wrap section" id="leaderboard">
+    <div class="section-head">
+      <div><span class="eyebrow">Leaderboard</span><h2 data-i18n="lbTitle">Banyak segmen, beda-beda juaranya.</h2></div>
+      <p data-i18n="lbLead">Rank tertinggi, jam bermain, total main, best rank, dan nomor 1 tiap game — tiap baris menyebut game-nya. Username unik hanya untuk Dua Markas saja, bukan identitas platform. Untuk sekarang jujur hanya data perangkat ini; leaderboard publik antar pemain belum aktif, menunggu akun publik diaktifkan.</p>
+    </div>
+    <div class="lb-tabs" role="group" aria-label="Segmen leaderboard">
+      <button class="chip" type="button" data-lb="semua" aria-pressed="true">Semua</button>
+      <button class="chip" type="button" data-lb="rank" aria-pressed="false" data-i18n="lbRank">🏆 Rank tertinggi</button>
+      <button class="chip" type="button" data-lb="jam" aria-pressed="false" data-i18n="lbJam">⏱️ Jam bermain</button>
+      <button class="chip" type="button" data-lb="total" aria-pressed="false" data-i18n="lbTotal">🎮 Total main</button>
+      <button class="chip" type="button" data-lb="best" aria-pressed="false" data-i18n="lbBest">⭐ Best rank</button>
+      <button class="chip" type="button" data-lb="pergame" aria-pressed="false" data-i18n="lbPerGame">👑 No.1 tiap game</button>
+    </div>
+    <div id="lbGrid"></div>
+    <p class="lb-note" id="lbNote" data-i18n="lbLoading">Memuat data perangkat ini…</p>
+    <p class="lb-note" style="margin-top:6px;font-size:12px" data-i18n="lbCredit">Ikon trofi, medali, mahkota, dan bintang: Achievements Icon Pack by GTORAVERSE (itch.io).</p>
+  </section>
+
+
+
+  <section class="wrap section" id="saran" style="padding-top:0">
+    <div class="section-head">
+      <div><span class="eyebrow" data-i18n="saranEyebrow">Kotak Saran</span><h2 data-i18n="saranTitle">Punya saran buat Markas Main?</h2></div>
+      <p data-i18n="saranLead">Saran fitur, lapor bug, atau ide game. Masuk kotak kurasi owner dan dibaca manual, tidak tampil publik.</p>
+    </div>
+    <form class="submit-card" id="saranForm">
+      <div class="frow">
+        <div><label for="saranName" data-i18n="saranNameL">Nama (opsional)</label><input id="saranName" maxlength="40" autocomplete="name" placeholder="cth. Pemain_01"></div>
+        <div><label for="saranCat" data-i18n="saranCatL">Kategori</label><select id="saranCat">
+          <option>Saran fitur</option><option>Lapor bug</option><option>Ide game</option><option>Game builder</option><option>Lainnya</option>
+        </select></div>
+      </div>
+      <label for="saranMsg" data-i18n="saranMsgL">Saranmu</label>
+      <textarea id="saranMsg" maxlength="1000" required placeholder="Tulis saran, bug yang kamu temui, atau ide game…"></textarea>
+      <label for="saranContact" data-i18n="saranContactL">Kontak balik (opsional)</label>
+      <input id="saranContact" maxlength="80" placeholder="Email / username, hanya bila mau dibalas">
+      <input id="saranWeb" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div class="actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px"><button class="btn btn-primary" id="saranBtn" type="submit" data-i18n="saranSend">📮 Kirim Saran</button></div>
+      <div class="msgbox" id="saranOut" role="status"></div>
+    </form>
+  </section>
+
+  <section class="wrap section" id="rank-guild" style="padding-top:0">
+    <div class="rank-strip">
+      <strong data-i18n="rankTitle">Rank &amp; guild: sudah disiapkan, belum diaktifkan.</strong>
+      <p data-i18n="rankLead">Akun publik, rank musim, dan guild Dua Markas masih nonaktif. Pemain tetap bisa masuk sebagai guest dengan username unik khusus Dua Markas.</p>
+      <span class="status" data-i18n="rankStatus">Nonaktif</span>
+      <a class="btn btn-ghost" href="/main" data-i18n="rankGuest">Main sebagai Guest</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap">
+<div class="footer-grid">
+ <div class="footer-brand"><img src="/logo-markas-main-192.png" alt="Logo Markas Main" width="56" height="56"><div><h3>Markas Main</h3><p data-i18n="foot1">Basecamp game indie browser dari Indonesia untuk pemain di mana saja. Game pertama: Dua Markas, RTS santai 5 lawan 5.</p></div></div>
+ <div><h3 data-i18n="footPlay">Main</h3><nav><a href="/#rak-game" data-i18n="footShelf">Rak game</a><a href="/game/dua-markas" data-i18n="footDetail">Detail Dua Markas</a><a href="/main" data-i18n="footNow">Main sekarang</a><a href="/#leaderboard">Leaderboard</a><a href="/#saran" data-i18n="footSaran">Kotak saran</a></nav></div>
+ <div><h3>Developer</h3><nav><a href="/submit" data-i18n="footSubmit">Submit game</a><a href="/submit" data-i18n="footCuration">Kurasi manual</a><a href="/#rak-game" data-i18n="footInside">Main di dalam Markas Main</a></nav></div>
+ <div><h3 data-i18n="footAbout">Tentang</h3><p data-i18n="foot2">Main sebagai guest dengan username unik khusus Dua Markas. Akun publik, rank musim, dan guild disiapkan tetapi belum diaktifkan.</p></div>
+</div>
+<div class="footer-bottom"><span>© 2026 Markas Main • markasmain.web.id</span><span data-i18n="footCredit">Visual Dua Markas: Tiny Swords by Pixel Frog dan Treasure Hunters.</span></div>
+</div></footer>
+
+<script>
+(function(){
+  var search=document.getElementById('search');
+  var chips=[].slice.call(document.querySelectorAll('[data-filter]'));
+  var cards=[].slice.call(document.querySelectorAll('#rack .card'));
+  var empty=document.getElementById('emptyState');
+  var filter='all';
+  function apply(){
+    var q=(search.value||'').trim().toLowerCase(),shown=0;
+    cards.forEach(function(card){
+      var okFilter=filter==='all'||card.dataset.status===filter;
+      var okSearch=!q||card.dataset.search.toLowerCase().indexOf(q)>-1;
+      var show=okFilter&&okSearch;
+      card.hidden=!show;
+      if(show)shown++;
+    });
+    empty.classList.toggle('show',shown===0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      filter=chip.dataset.filter;
+      chips.forEach(function(c){c.setAttribute('aria-pressed',c===chip?'true':'false')});
+      apply();
+    });
+  });
+  search.addEventListener('input',apply);
+})();
+// Leaderboard segmen: membaca statistik lokal yang sama dengan game
+// (localStorage dm-stats, satu origin). Publik antar pemain nonaktif
+// menunggu HTTPS + akun, jadi tidak ada nama pemain karangan di sini.
+(function(){
+  function clamp(v,max){v=Math.floor(Number(v));if(!isFinite(v)||v<0)return 0;return Math.min(v,max||100000);}
+  function tier(p){return p>=1200?'Legenda Markas':p>=800?'Berlian':p>=550?'Platina':p>=350?'Emas':p>=200?'Perak':p>=100?'Perunggu':'Pemula';}
+  function fmtTime(sec){sec=clamp(sec,100000000);if(sec<60)return sec+' detik';var m=Math.floor(sec/60);if(m<60)return m+' menit';var h=Math.floor(m/60),rm=m%60;return h+' jam'+(rm?' '+rm+' menit':'');}
+  var raw={};try{raw=JSON.parse(localStorage.getItem('dm-stats')||'{}')||{};}catch(e){raw={};}
+  if(typeof raw!=='object'||Array.isArray(raw))raw={};
+  var g=(raw.games&&raw.games['dua-markas'])||raw;
+  var st={main:clamp(raw.main),menang:clamp(raw.menang),seri:clamp(raw.seri),kalah:clamp(raw.kalah),
+    points:clamp(raw.points),bestPoints:clamp(raw.bestPoints),playSeconds:clamp(raw.playSeconds,100000000)};
+  var gm={main:clamp(g.main),bestPoints:clamp(g.bestPoints),playSeconds:clamp(g.playSeconds,100000000)};
+  var ada=st.main>0||st.playSeconds>0;
+  // Username unik khusus Dua Markas, diklaim di dalam game itu saja.
+  // Etalase hanya membaca, tidak membuat identitas platform.
+  var uname='';try{var ident=JSON.parse(localStorage.getItem('dm-identity')||'null');if(ident&&/^[A-Za-z0-9_]{3,16}$/.test(ident.username||''))uname=ident.username;}catch(e){}
+  function no1(){return ada?(uname?'🥇 1. @'+uname:(L()==='en'?'🥇 1. (claim a username in Dua Markas)':'🥇 1. (klaim username di Dua Markas)')):(L()==='en'?'None yet':'Belum ada')}
+  var seg='semua';
+  function L(){return window.__mmLang==='en'?'en':'id'}
+  function tierL(p){var t=tier(p);if(L()!=='en')return t;return {'Legenda Markas':'Basecamp Legend','Berlian':'Diamond','Platina':'Platinum','Emas':'Gold','Perak':'Silver','Perunggu':'Bronze','Pemula':'Beginner'}[t]||t}
+  function fmtTimeL(sec){if(L()!=='en')return fmtTime(sec);sec=clamp(sec,100000000);if(sec<60)return sec+' seconds';var m=Math.floor(sec/60);if(m<60)return m+' minutes';var h=Math.floor(m/60),rm=m%60;return h+' hours'+(rm?' '+rm+' minutes':'')}
+  var grid=document.getElementById('lbGrid');
+  function ico(cls){return '<span class="lb-ico '+cls+'" aria-hidden="true"></span>'}
+  function champ(){
+    if(!ada)return L()==='en'?'None yet':'Belum ada';
+    return ico('i-medal')+(uname?'@'+uname:(L()==='en'?'(claim a username)':'(klaim username)'));
+  }
+  function row(key,icon,name,game,result,top){
+    var cls=(top?'lb-top ':'')+((seg!=='semua'&&seg!==key)?'dim':'');return '<tr'+(cls?' class="'+cls.trim()+'"':'')+'><td class="lb-seg-name">'+icon+name+'<span class="lb-game">🎮 '+game+'</span></td><td class="lb-champ">'+champ()+'</td><td class="lb-result">'+result+'</td></tr>';
+  }
+  function render(){
+    var en=L()==='en';
+    grid.innerHTML='<div class="lb-table-wrap"><table class="lb-table"><thead><tr><th>'+(en?'Segment • Game':'Segmen • Game')+'</th><th>'+(en?'Champion':'Juara')+'</th><th class="lb-result">'+(en?'Result':'Hasil')+'</th></tr></thead><tbody>'
+      +row('rank',ico(''),en?'Highest rank':'Rank tertinggi','Dua Markas',tierL(st.points)+' • '+st.points+(en?' points':' poin'),true)
+      +row('jam','<span class="lb-emo" aria-hidden="true">⏱️</span>',en?'Play time':'Jam bermain','Dua Markas',fmtTimeL(st.playSeconds))
+      +row('total','<span class="lb-emo" aria-hidden="true">🎮</span>',en?'Total games':'Total main','Dua Markas',st.main+(en?' rounds • W ':' ronde • M ')+st.menang+(en?' • D ':' • S ')+st.seri+(en?' • L ':' • K ')+st.kalah)
+      +row('best',ico('i-star'),'Best rank','Dua Markas',tierL(st.bestPoints)+' • '+st.bestPoints+(en?' best points':' poin terbaik'))
+      +row('pergame',ico('i-crown'),(en?'No. 1 per game':'No. 1 tiap game'),'Dua Markas',ada?tierL(gm.bestPoints)+' • '+gm.bestPoints+(en?' best points • ':' poin terbaik • ')+gm.main+(en?' rounds • ':' ronde • ')+fmtTimeL(gm.playSeconds):(en?'play one round first':'main dulu satu ronde'))
+      +'<tr'+((seg!=='semua'&&seg!=='pergame')?' class="dim"':'')+'><td class="lb-seg-name">'+ico('i-crown')+(en?'No. 1 per game':'No. 1 tiap game')+'<span class="lb-game">🎮 '+(en?'Next Game':'Game Berikutnya')+'</span></td><td class="lb-champ">—</td><td class="lb-result">'+(en?'no game yet, no No. 1 yet':'belum ada game-nya, belum ada nomor 1')+'</td></tr>'
+      +'</tbody></table></div>';
+    document.getElementById('lbNote').textContent=en
+      ?(ada?'This data is only from this device, with a unique Dua Markas username. Once public accounts are active, these same segments become a public leaderboard between players, and No. 1 in each game can be a different person.':'No data on this device yet. Play one round of Dua Markas and you automatically get a unique temporary username for that game; these segments fill from your own results. The public leaderboard between players is not active yet, waiting for public accounts to be activated.')
+      :(ada?'Data di atas hanya dari perangkat ini, dengan username unik khusus Dua Markas. Nanti sesudah akun publik aktif, segmen yang sama jadi leaderboard publik antar pemain, dan nomor 1 tiap game bisa beda orang.':'Belum ada data di perangkat ini. Main Dua Markas satu ronde, kamu otomatis dapat username sementara unik khusus game itu dan segmen di atas terisi dari hasilmu sendiri. Leaderboard publik antar pemain belum aktif, menunggu akun publik diaktifkan.');
+  }
+  document.addEventListener('mm-lang',render);
+  var tabs=[].slice.call(document.querySelectorAll('[data-lb]'));
+  tabs.forEach(function(tab){
+    tab.addEventListener('click',function(){
+      seg=tab.dataset.lb;
+      tabs.forEach(function(t){t.setAttribute('aria-pressed',t===tab?'true':'false')});
+      render();
+    });
+  });
+  render();
+})();
+
+// Rak game builder disetujui (main di dalam etalase).
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  // Rak game builder yang sudah disetujui kurasi.
+  var playingGame=null,hbTimer=null;
+  function presenceSession(){
+    try{var v=sessionStorage.getItem('mm-presence');if(v)return v;
+      v=(crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):'s'+Date.now()+Math.random().toString(36).slice(2));
+      sessionStorage.setItem('mm-presence',v);return v}catch(e){return 's'+Math.random().toString(36).slice(2)}
+  }
+  function sendPresence(leave){
+    if(!playingGame)return;
+    fetch('/api/presence',{method:'POST',headers:{'Content-Type':'application/json','X-DM-Client':'1'},keepalive:!!leave,
+      body:JSON.stringify({gameId:playingGame.id,session:presenceSession(),leave:!!leave})}).catch(function(){});
+  }
+  function openPlayer(g){
+    var en=window.__mmLang==='en';
+    playingGame=g;
+    $('playerTitle').textContent=g.title;
+    $('playerMeta').textContent='Uploader: '+(g.uploader||g.builder)+' · '+g.genre+(g.version?' · '+(en?'version ':'versi ')+g.version:'');
+    $('playerOriginal').href=g.playUrl;
+    var fr=$('playerFrame');fr.src=g.playUrl;
+    $('gamePlayer').classList.add('show');
+    $('gamePlayer').scrollIntoView({behavior:'smooth',block:'start'});
+    sendPresence(false);clearInterval(hbTimer);
+    hbTimer=setInterval(function(){if(!document.hidden)sendPresence(false)},15000);
+  }
+  $('playerClose').addEventListener('click',function(){
+    $('playerFrame').removeAttribute('src');$('gamePlayer').classList.remove('show');
+    clearInterval(hbTimer);sendPresence(true);playingGame=null;refreshGames();
+  });
+  $('playerFull').addEventListener('click',function(){
+    var fr=$('playerFrame');if(fr.requestFullscreen)fr.requestFullscreen();
+  });
+  window.addEventListener('pagehide',function(){if(playingGame)sendPresence(true)});
+  var builderGames=[];
+  function fmtDate(iso,en){
+    if(!iso)return '';
+    var d=new Date(iso);if(isNaN(d))return '';
+    return d.toLocaleDateString(en?'en-GB':'id-ID',{day:'numeric',month:'short',year:'numeric'});
+  }
+  function renderBuilderGames(){
+    document.querySelectorAll('#rack .builder-card').forEach(function(c){c.remove()});
+    var en=window.__mmLang==='en';
+    var rack=$('rack');
+    builderGames.forEach(function(g){
+      var card=document.createElement('article');
+      card.className='card builder-card';card.dataset.status='playable';
+      card.dataset.search=(g.title+' '+g.builder+' '+g.genre).toLowerCase();
+      var uploaded=fmtDate(g.uploadedAt,en);
+      card.innerHTML='<div class="card-cover"><img src="'+esc(g.coverUrl)+'" alt="Screenshot '+esc(g.title)+'" loading="lazy" referrerpolicy="no-referrer">'
+        +'<span class="badge">'+(en?'Playable':'Bisa dimainkan')+'</span>'
+        +'<span class="online-pill cover"><span class="dot" aria-hidden="true"></span><strong data-online-id="'+esc(g.id)+'">'+(g.online||0)+'</strong><span class="online-label">'+(en?'online now':'online sekarang')+'</span></span></div><div class="card-body"><div class="card-top"><div><h3>'+esc(g.title)+'</h3>'
+        +'<div class="genre">'+esc(g.genre)+'</div>'
+        +'<div class="uploader-line">Developer / Uploader: <strong>'+esc(g.uploader||g.builder)+'</strong>'
+        +(uploaded?' · '+(en?'uploaded ':'diunggah ')+esc(uploaded):'')+'</div></div>'
+        +'<span class="price">'+(en?'Developer game':'Game builder')+'</span></div>'
+        +'<p>'+esc(g.description)+'</p><div class="tags">'
+        +'<span class="tag">'+esc(g.platform)+'</span>'
+        +(g.version?'<span class="tag">'+(en?'Version ':'Versi ')+esc(g.version)+'</span>':'')
+        +'<span class="tag">'+(en?'Plays inside':'Main di dalam')+'</span></div>'
+        +'<div class="card-actions"><button class="btn btn-primary" type="button">'+(en?'Play in Markas Main':'Main di Markas Main')+'</button>'
+        +'<a class="btn btn-ghost" href="'+esc(g.detailUrl||('/game/'+g.id))+'">'+(en?'View Details':'Lihat Detail')+'</a></div></div>';
+      card.querySelector('button').addEventListener('click',function(){openPlayer(g)});
+      rack.appendChild(card);
+    });
+  }
+  var lastTotals=null;
+  function renderOnline(){
+    if(!lastTotals)return;
+    var en=window.__mmLang==='en';
+    $('totalOnlineNum').textContent=lastTotals.totalOnline;
+    var dm=$('dmOnlineNum');if(dm)dm.textContent=lastTotals.duaMarkasOnline;
+    document.querySelectorAll('.online-label').forEach(function(el){el.textContent=en?'online now':'online sekarang'});
+    builderGames.forEach(function(g){
+      document.querySelectorAll('[data-online-id="'+g.id+'"]').forEach(function(el){el.textContent=g.online||0});
+    });
+  }
+  function refreshGames(){
+    fetch('/api/games').then(function(r){return r.json()}).then(function(j){
+      var first=!lastTotals;
+      builderGames=j.games||[];
+      lastTotals={totalOnline:j.totalOnline||0,duaMarkasOnline:j.duaMarkasOnline||0};
+      if(first)renderBuilderGames();
+      var sp=$('statPlayableCount');if(sp)sp.textContent=1+builderGames.length;
+      renderOnline();
+    }).catch(function(){});
+  }
+  document.addEventListener('mm-lang',function(){renderBuilderGames();renderOnline()});
+  refreshGames();setInterval(refreshGames,20000);
+})();
+
+// Dwibahasa ID/EN untuk pasar global. Pilihan tersimpan di perangkat;
+// kunjungan pertama mengikuti bahasa browser.
+(function(){
+  var EN={
+    navPlay:'Play Now',navGames:'Game Shelf',navHow:'How to Play',navLb:'Leaderboard',navSubmit:'Submit a Game',navRank:'Rank & Guild',
+    brandSmall:'INDIE GAME BASECAMP',heroEyebrow:'Indie game basecamp',
+    heroTitle:'One basecamp. Small games you <em>play right away.</em>',
+    heroLead:'Markas Main is a shelf of indie browser games from Indonesia, for players everywhere. Right now there is one game, <strong>Dua Markas</strong>. The next game does not exist yet, so its slot stays honestly empty.',
+    heroPlay:'Play Dua Markas',heroRack:'Browse the Shelf',heroSubmit:'🧩 Submit a Developer Game',
+    statGuestName:'Guest',statPlayable:'game playable now',statNext:'next games',statGuest:'play as guest, no sign-up',
+    heroCapTitle:'Dua Markas is playable now',heroCapSub:'Relaxed 5v5 RTS, bots fill the teams, 8-minute rounds.',
+    rackEyebrow:'Game shelf',rackTitle:'Games at the basecamp',
+    rackLead:'Like an indie game storefront: pick a card, read the summary, then play right in your browser. No invented player counts or ratings.',
+    searchPh:'Search the shelf...',filterAll:'All',filterPlayable:'Playable',filterEmpty:'Not yet',
+    badgePlayable:'Playable',dmGenre:'Relaxed RTS · Browser · 5 vs 5',dmPrice:'Free to play',
+    dmDesc:'Lead one of five physical roles, capture the gold caravan, build your base, then destroy the enemy crystal. Workers and troops move semi-automatically, so the focus is strategy, not endless clicking.',
+    cardPlay:'Play Now',cardDetail:'View Details',
+    emptyTitle:'The next game slot is still empty',
+    emptySub:'No title, genre, or release date yet. This card only marks the next shelf slot.',
+    nextTitle:'Next Game',nextGenre:'Not yet',nextPrice:'Unreleased',
+    nextDesc:'For now Markas Main holds only Dua Markas. Builders can submit on the Submit page. This card fills only after manual curation approves a real submission.',
+    nextBtn:'Not Playable Yet',noMatch:'No cards match. Try another word, or choose the All filter.',
+    detailEyebrow:'Game details',detailTitle:'Inside Dua Markas',
+    detailLead:'Two organic maps, a caravan you can steal mid-route, river monsters, and a mini-boss. All roles are physical, no magic.',
+    howEyebrow:'How to play',howTitle:'Jump in, pick a role, go.',
+    howLead:'No sign-up needed. Bots fill both teams, so a round runs even if you are the only human.',
+    step1t:'Pick a physical role',step1p:'Swordsman, Archer, Spear & Shield, Tool Thrower, or Medic. Everyone starts at level 1.',
+    step2t:'Capture the caravan',step2p:'Escort the gold caravan home, build Barracks and Granary, then order ATTACK, DEFEND, or ESCORT.',
+    step3t:'Destroy the crystal',step3p:'Drop the tower first, besiege the enemy base, and finish before the 8 minutes run out.',
+    lbTitle:'Many segments, different champions.',
+    subEyebrow:'For builders',subTitle:'Submit your game.',
+    subLead:'Just send a play link and a screenshot, no code deposit needed. Submissions are curated manually first, then approved games are played inside Markas Main.',
+    fTitle:'Game title *',fBuilder:'Builder / studio *',fEmail:'Contact email *',fGenre:'Genre *',
+    fPlay:'Play link (HTTPS) *',fCover:'Screenshot / cover link (HTTPS) *',fDesc:'Description *',
+    fPlatform:'Platform *',fVersion:'Version',fWebhook:'Version webhook (optional)',fSubmit:'Send for Curation',
+    rankEyebrow:'Rank & guild',rankTitle:'Rank & guild: prepared, not yet activated.',rankGuest:'Play as Guest',
+    globalLine:'🌏 From Indonesia, for players everywhere',heroCapPlay:'Play',
+    tagMaps:'2 organic maps',tagRoom:'Friend room code',tagRound:'8-minute rounds',tagDevices:'Phone & desktop',tagEmpty:'Empty slot',tagNoDate:'No promised date',
+    nextSubmit:'🧩 Fill This Slot — Submit a Game',
+    builderEyebrow:'For developers',builderTitle:'Have a browser game? Submit it to Markas Main.',
+    builderLead:'Just send a play link and a screenshot, no code deposit needed. After manual curation, your game is played inside Markas Main.',
+    builderBtn:'🧩 Submit a Developer Game',
+    playerOriginal:'Open Original',playerFull:'Fullscreen',playerClose:'Close',
+    lbLead:'Highest rank, play time, total games, best rank, and No. 1 in each game — every row names its game. Unique usernames are for Dua Markas only, not a platform identity. For now this honestly shows only this device; the public leaderboard between players is not active yet, waiting for public accounts to be activated.',
+    lbCredit:'Trophy, medal, crown, and star icons: Achievements Icon Pack by GTORAVERSE (itch.io).',saranEyebrow:'Suggestion Box',saranTitle:'Got a suggestion for Markas Main?',saranLead:'Feature ideas, bug reports, or game ideas. Goes to the owner curation box and is read manually, never shown publicly.',saranNameL:'Name (optional)',saranCatL:'Category',saranMsgL:'Your suggestion',saranContactL:'Reply contact (optional)',saranSend:'📮 Send Suggestion',footSaran:'Suggestion box',lbAll:'All',lbRank:'🏆 Highest rank',lbJam:'⏱️ Play time',lbTotal:'🎮 Total games',lbBest:'⭐ Best rank',lbPerGame:'👑 No.1 per game',lbLoading:'Loading this device data…',
+    rankLead:'Public accounts, season rank, and Dua Markas guilds are still inactive. Players can still join as guests with a unique Dua Markas username.',
+    rankStatus:'Inactive',
+    foot2:'Play as a guest with a unique username for Dua Markas only. Public accounts, season rank, and guilds are prepared but not yet activated.',
+    footPlay:'Play',footShelf:'Game shelf',footDetail:'Dua Markas details',footNow:'Play now',footSubmit:'Submit a game',footCuration:'Manual curation',footInside:'Play inside Markas Main',footAbout:'About',footCredit:'Dua Markas visuals: Tiny Swords by Pixel Frog and Treasure Hunters.',foot1:'An indie browser-game basecamp from Indonesia for players everywhere. First game: Dua Markas, a relaxed 5v5 RTS.'
+  };
+  var els=[].slice.call(document.querySelectorAll('[data-i18n]'));
+  var phs=[].slice.call(document.querySelectorAll('[data-i18n-ph]'));
+  els.forEach(function(el){el.dataset.idHtml=el.innerHTML});
+  phs.forEach(function(el){el.dataset.idPh=el.placeholder});
+  function apply(lang){
+    window.__mmLang=lang;
+    document.documentElement.lang=lang;
+    document.title=lang==='en'?'Markas Main — Indie Game Basecamp':'Markas Main — Basecamp Game Indie';
+    els.forEach(function(el){
+      var k=el.dataset.i18n;
+      el.innerHTML=(lang==='en'&&EN[k])?EN[k]:el.dataset.idHtml;
+    });
+    phs.forEach(function(el){
+      var k=el.dataset.i18nPh;
+      el.placeholder=(lang==='en'&&EN[k])?EN[k]:el.dataset.idPh;
+    });
+    document.querySelectorAll('[data-lang]').forEach(function(b){
+      b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false');
+    });
+    try{localStorage.setItem('mm-lang',lang)}catch(e){}
+    document.dispatchEvent(new CustomEvent('mm-lang',{detail:lang}));
+  }
+  document.querySelectorAll('[data-lang]').forEach(function(b){
+    b.addEventListener('click',function(){apply(b.dataset.lang)});
+  });
+  var saved='';try{saved=localStorage.getItem('mm-lang')||''}catch(e){}
+  var initial=saved||((navigator.language||'id').toLowerCase().indexOf('en')===0?'en':'id');
+  if(initial==='en')apply('en');
+  else document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang==='id'?'true':'false')});
+})();
+</script>
+<script>
+(function(){
+ var form=document.getElementById('saranForm');if(!form)return;
+ var shownAt=Date.now();
+ form.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var btn=document.getElementById('saranBtn'),out=document.getElementById('saranOut');
+  btn.disabled=true;out.className='msgbox show';out.textContent='Mengirim…';
+  fetch('/api/saran',{method:'POST',headers:{'Content-Type':'application/json','X-DM-Client':'1'},
+   body:JSON.stringify({name:document.getElementById('saranName').value,
+    contact:document.getElementById('saranContact').value,
+    category:document.getElementById('saranCat').value,
+    message:document.getElementById('saranMsg').value,
+    website:document.getElementById('saranWeb').value,
+    elapsed:Date.now()-shownAt})})
+  .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+  .then(function(x){out.className='msgbox show '+(x.ok?'ok':'err');out.textContent=x.j.msg||'Selesai.';
+    if(x.ok){form.reset();shownAt=Date.now()}btn.disabled=false})
+  .catch(function(){out.className='msgbox show err';out.textContent='Tidak tersambung ke server. Periksa koneksi, lalu coba lagi.';btn.disabled=false});
+ });
+})();
+</script>
+</body>
+</html>

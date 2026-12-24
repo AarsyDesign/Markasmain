@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detail Game — Markas Main</title>
+<meta name="description" content="Detail game indie di Markas Main: uploader, genre, platform, dan main langsung di dalam Markas Main.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#171006">
+<style>
+:root{--bg:#171006;--panel:#241a0d;--line:rgba(232,182,76,.28);--ink:#f7ecd2;--muted:#cdbb96;--gold:#e8b64c;--gold2:#ffd97a;--green:#7fc96b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#3a2a12,transparent),var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.topbar{border-bottom:1px solid var(--line);background:rgba(23,16,6,.88);position:sticky;top:0;backdrop-filter:blur(10px);z-index:5}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:900;font-size:19px}
+.brand small{display:block;font-size:9px;letter-spacing:.18em;color:var(--gold2)}
+.nav{margin-left:auto;display:flex;gap:14px;align-items:center}
+.nav a{color:var(--muted);text-decoration:none;font-weight:800;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:900;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:rgba(247,236,210,.06);cursor:pointer;font-size:15px}
+.btn-primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1c05;border-color:transparent}
+.hero{padding:34px 0 10px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:28px;align-items:center}
+.eyebrow{color:var(--gold2);font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(36px,6vw,58px);margin:10px 0 8px;line-height:1.05}
+.lead{color:var(--muted);line-height:1.65;font-size:16px}
+.cover{border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.cover img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;background:#22351a}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:800;color:var(--muted)}
+.chip.online{display:inline-flex;align-items:center;gap:8px;color:#dff3d4;background:rgba(127,201,107,.13);border-color:rgba(127,201,107,.5);padding:7px 13px 7px 10px;line-height:1}
+.chip.online strong{font-size:15px;font-variant-numeric:tabular-nums}
+@keyframes onlinePulse{0%{box-shadow:0 0 0 0 rgba(127,201,107,.45)}70%{box-shadow:0 0 0 7px rgba(127,201,107,0)}100%{box-shadow:0 0 0 0 rgba(127,201,107,0)}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);flex:0 0 auto;animation:onlinePulse 2s infinite}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:24px 0}
+@media(max-width:560px){.info{grid-template-columns:1fr 1fr;gap:9px;margin:18px 0}.info-card{padding:12px}.info-card strong{font-size:15px}.info-card span{font-size:12px}.actions .btn{flex:1;padding:12px 10px}}
+.info-card{background:rgba(247,236,210,.05);border:1px solid var(--line);border-radius:16px;padding:15px 16px}
+.info-card small{display:block;color:var(--gold2);font-weight:900;letter-spacing:.1em;font-size:11px;text-transform:uppercase;margin-bottom:6px}
+.info-card strong{font-size:17px;overflow-wrap:anywhere}
+.info-card span{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px}
+.player{display:none;margin:18px 0 34px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#000}
+.player.show{display:block}
+.player-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;background:var(--panel)}
+.player-head .spacer{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.player iframe{width:100%;height:min(78vh,720px);border:0;display:block;background:#000}
+.notfound{padding:60px 0;text-align:center;color:var(--muted);line-height:1.7}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 34px;color:var(--muted);font-size:14px;line-height:1.7}
+.lang button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 9px;font-weight:900;cursor:pointer}
+.lang button[aria-pressed="true"]{color:#2a1c05;background:var(--gold2)}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:24px}.nav a:not(.btn){display:none}.player iframe{height:72vh}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="/"><img src="/logo-markas-main-192.png" alt="" width="42" height="42"><span><small>BASECAMP GAME INDIE</small>Markas Main</span></a>
+  <nav class="nav">
+    <a href="/#rak-game" data-t="shelf">Rak Game</a>
+    <a href="/submit" data-t="submit">Submit Game</a>
+    <span class="lang"><button type="button" data-lang="id" aria-pressed="true">ID</button> <button type="button" data-lang="en" aria-pressed="false">EN</button></span>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div id="loading" class="notfound" data-t="loading">Memuat detail game…</div>
+  <div id="notfound" class="notfound" hidden>
+    <h1 data-t="nfTitle">Game tidak ditemukan</h1>
+    <p data-t="nfLead">Game ini belum disetujui kurasi, sudah ditolak, atau tautannya salah.</p>
+    <a class="btn btn-primary" href="/#rak-game" data-t="back">Kembali ke Rak Game</a>
+  </div>
+  <article id="detail" hidden>
+    <section class="hero">
+      <div>
+        <span class="eyebrow" data-t="eyebrow">Detail game builder</span>
+        <h1 id="gTitle"></h1>
+        <p class="lead" id="gDesc"></p>
+        <div class="chips">
+          <span class="chip online" title="Sesi yang benar-benar sedang membuka game ini di Markas Main"><span class="dot"></span><strong id="gOnlineNum">–</strong><span id="gOnlineLabel">online sekarang</span></span>
+          <span class="chip" id="gGenre"></span>
+          <span class="chip" id="gPlatform"></span>
+          <span class="chip" id="gVersion" hidden></span>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="btnPlay" type="button" data-t="play">▶ Main di Markas Main</button>
+          <a class="btn" id="btnOriginal" href="#" target="_blank" rel="noopener noreferrer" data-t="original">Buka Aslinya</a>
+        </div>
+      </div>
+      <div class="cover"><img id="gCover" alt="" referrerpolicy="no-referrer"></div>
+    </section>
+    <section class="info" aria-label="Info game">
+      <div class="info-card"><small data-t="uploader">Uploader</small><strong id="gUploader"></strong><span data-t="uploaderNote">Builder/studio yang mengirim game ini ke Markas Main.</span></div>
+      <div class="info-card"><small data-t="uploaded">Diunggah</small><strong id="gUploaded">—</strong><span id="gPublished"></span></div>
+      <div class="info-card"><small data-t="detail">Detail</small><strong id="gDetailGenre">—</strong><span data-t="detailNote">Dimainkan di dalam Markas Main lewat bingkai dari situs builder.</span></div>
+    </section>
+    <section class="player" id="player">
+      <div class="player-head"><strong id="pTitle"></strong><div class="spacer">
+        <button class="btn" id="btnFull" type="button" data-t="full">Layar Penuh</button>
+        <button class="btn btn-primary" id="btnClose" type="button" data-t="close">Tutup</button>
+      </div></div>
+      <iframe id="frame" title="Game builder di Markas Main" sandbox="allow-scripts allow-same-origin allow-pointer-lock" allow="fullscreen; gamepad" referrerpolicy="no-referrer"></iframe>
+    </section>
+  </article>
+</main>
+<footer><div class="wrap">© 2026 Markas Main • markasmain.web.id<br><span data-t="foot">Basecamp game browser indie dari Indonesia, untuk pemain di mana saja.</span></div></footer>
+<script>
+(function(){
+  var T={
+    id:{shelf:'Rak Game',submit:'Submit Game',loading:'Memuat detail game…',nfTitle:'Game tidak ditemukan',nfLead:'Game ini belum disetujui kurasi, sudah ditolak, atau tautannya salah.',back:'Kembali ke Rak Game',eyebrow:'Detail game builder',play:'▶ Main di Markas Main',original:'Buka Aslinya',uploader:'Uploader',uploaderNote:'Builder/studio yang mengirim game ini ke Markas Main.',uploaded:'Diunggah',onlineNow:'Online sekarang',onlineNote:'Sesi yang benar-benar sedang membuka game ini di Markas Main.',detail:'Detail',detailNote:'Dimainkan di dalam Markas Main lewat bingkai dari situs builder.',full:'Layar Penuh',close:'Tutup',foot:'Basecamp game browser indie dari Indonesia, untuk pemain di mana saja.',online:function(n){return n+' online sekarang'},published:function(d){return 'Tampil di rak sejak '+d},version:function(v){return 'Versi '+v},platform:{hp:'HP',desktop:'Desktop',keduanya:'HP & desktop'}},
+    en:{shelf:'Game Shelf',submit:'Submit a Game',loading:'Loading game details…',nfTitle:'Game not found',nfLead:'This game is not approved yet, was rejected, or the link is wrong.',back:'Back to the Game Shelf',eyebrow:'Developer game details',play:'▶ Play in Markas Main',original:'Open Original',uploader:'Uploader',uploaderNote:'The builder/studio who submitted this game to Markas Main.',uploaded:'Uploaded',onlineNow:'Online now',onlineNote:'Sessions actually opening this game inside Markas Main.',detail:'Details',detailNote:'Played inside Markas Main, framed from the builder site.',full:'Fullscreen',close:'Close',foot:'An indie browser-game basecamp from Indonesia, for players everywhere.',online:function(n){return n+' online now'},published:function(d){return 'On the shelf since '+d},version:function(v){return 'Version '+v},platform:{hp:'Phone',desktop:'Desktop',keduanya:'Phone & desktop'}}
+  };
+  var lang='id';try{lang=localStorage.getItem('mm-lang')==='en'?'en':'id'}catch(e){}
+  var game=null,playing=false,hbTimer=null;
+  var id=decodeURIComponent(location.pathname.replace(/^\/game\//,'').replace(/\/$/,''));
+  function $(i){return document.getElementById(i)}
+  function fmtDate(iso){if(!iso)return '—';var d=new Date(iso);if(isNaN(d))return '—';return d.toLocaleDateString(lang==='en'?'en-GB':'id-ID',{day:'numeric',month:'long',year:'numeric'})}
+  function applyLang(){
+    document.documentElement.lang=lang;
+    document.querySelectorAll('[data-t]').forEach(function(el){var k=el.dataset.t;if(T[lang][k])el.textContent=T[lang][k]});
+    document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false')});
+    if(game)render();
+  }
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){lang=b.dataset.lang;try{localStorage.setItem('mm-lang',lang)}catch(e){}applyLang()})});
+  function session(){
+    try{var s=sessionStorage.getItem('mm-presence');if(s)return s;
+      s=(crypto.randomUUID?crypto.randomUUID().replace(/-/g,''):'s'+Date.now()+Math.random().toString(36).slice(2));
+      sessionStorage.setItem('mm-presence',s);return s}catch(e){return 's'+Math.random().toString(36).slice(2)}
+  }
+  function presence(leave){
+    if(!game)return;
+    fetch('/api/presence',{method:'POST',headers:{'Content-Type':'application/json','X-DM-Client':'1'},keepalive:!!leave,
+      body:JSON.stringify({gameId:game.id,session:session(),leave:!!leave})}).catch(function(){});
+  }
+  function startPresence(){presence(false);clearInterval(hbTimer);hbTimer=setInterval(function(){if(!document.hidden)presence(false)},15000)}
+  function stopPresence(){clearInterval(hbTimer);presence(true)}
+  function render(){
+    var g=game,t=T[lang];
+    document.title=g.title+' — Markas Main';
+    $('gTitle').textContent=g.title;$('pTitle').textContent=g.title;
+    $('gDesc').textContent=g.description;
+    $('gCover').src=g.coverUrl;$('gCover').alt='Screenshot '+g.title;
+    $('gOnlineNum').textContent=g.online||0;
+    $('gOnlineLabel').textContent=lang==='en'?'online now':'online sekarang';
+    $('gDetailGenre').textContent=g.genre+(g.version?' · '+t.version(g.version):'');
+    $('gGenre').textContent=g.genre;
+    $('gPlatform').textContent=t.platform[g.platform]||g.platform;
+    if(g.version){$('gVersion').hidden=false;$('gVersion').textContent=t.version(g.version)}else $('gVersion').hidden=true;
+    $('gUploader').textContent=g.uploader||g.builder;
+    $('gUploaded').textContent=fmtDate(g.uploadedAt);
+    $('gPublished').textContent=g.publishedAt?t.published(fmtDate(g.publishedAt)):'';
+    $('btnOriginal').href=g.playUrl;
+  }
+  function refresh(){
+    fetch('/api/games/'+encodeURIComponent(id)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+      if(!j.game)throw 0;game=j.game;$('loading').hidden=true;$('notfound').hidden=true;$('detail').hidden=false;render();
+    }).catch(function(){$('loading').hidden=true;if(!game)$('notfound').hidden=false});
+  }
+  $('btnPlay').addEventListener('click',function(){
+    if(!game)return;playing=true;$('frame').src=game.playUrl;$('player').classList.add('show');
+    $('player').scrollIntoView({behavior:'smooth',block:'start'});startPresence();
+  });
+  $('btnClose').addEventListener('click',function(){
+    playing=false;$('frame').removeAttribute('src');$('player').classList.remove('show');stopPresence();
+  });
+  $('btnFull').addEventListener('click',function(){var f=$('frame');if(f.requestFullscreen)f.requestFullscreen()});
+  window.addEventListener('pagehide',function(){if(playing)presence(true)});
+  applyLang();refresh();setInterval(refresh,20000);
+})();
+</script>
+</body>
+</html>

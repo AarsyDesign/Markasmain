@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Kurasi Submit Game — Markas Main</title>
+<style>
+:root{--bg:#101b0d;--panel:#1d2b16;--ink:#f7ecd2;--muted:#cfc09c;--dim:#a8946f;--gold:#e8b64c;--gold2:#f7d774;--line:rgba(232,182,76,.3);--line2:rgba(247,236,210,.14);--green:#7bc96f;--red:#ff7a6b;--blue:#5ea8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(800px 460px at 10% -8%,rgba(232,182,76,.16),transparent 62%),linear-gradient(180deg,#13200e,#0c150a);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+.wrap{width:min(1060px,calc(100% - 28px));margin-inline:auto;padding:26px 0 60px}
+a{color:var(--gold2)}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.03em;margin:10px 0 8px}h2{margin:0 0 6px;font-size:24px}
+.eyebrow{color:var(--gold2);font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.lead{color:var(--muted);line-height:1.65;max-width:720px}
+.card{border:1px solid var(--line2);background:rgba(247,236,210,.05);border-radius:20px;padding:20px;margin-top:18px}
+label{display:block;font-weight:850;font-size:14px;margin:14px 0 7px}label:first-child{margin-top:0}
+input,select,textarea{width:100%;border:1px solid var(--line2);background:rgba(12,21,10,.65);color:var(--ink);border-radius:13px;padding:13px 14px;font:inherit}
+textarea{min-height:84px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.btn{appearance:none;border:1px solid transparent;border-radius:999px;padding:12px 18px;font:inherit;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1c0e}
+.btn-ghost{background:rgba(247,236,210,.07);border-color:var(--line2);color:var(--ink)}
+.btn-green{background:rgba(123,201,111,.18);border-color:rgba(123,201,111,.55);color:#dff3d8}
+.btn-red{background:rgba(255,122,107,.14);border-color:rgba(255,122,107,.5);color:#ffd9d4}
+.btn[disabled]{opacity:.55;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.msg{display:none;border-radius:14px;padding:13px 15px;line-height:1.55;margin-top:16px}
+.msg.show{display:block}.msg.ok{background:rgba(123,201,111,.14);border:1px solid rgba(123,201,111,.45)}
+.msg.err{background:rgba(255,122,107,.13);border:1px solid rgba(255,122,107,.45)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.chip{border:1px solid var(--line2);background:rgba(247,236,210,.055);color:var(--muted);border-radius:999px;padding:10px 15px;font:inherit;font-weight:850;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#2a1c0e}
+.item{overflow:hidden;padding:0}.item-head{display:grid;grid-template-columns:300px 1fr;gap:0}
+.cover{width:100%;height:100%;min-height:190px;object-fit:cover;background:#22351a}
+.item-body{padding:20px}.badge{display:inline-block;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900;border:1px solid var(--line);color:var(--gold2)}
+.badge.approved{color:#dff3d8;border-color:rgba(123,201,111,.55)}.badge.rejected{color:#ffd9d4;border-color:rgba(255,122,107,.55)}
+.meta{color:var(--muted);line-height:1.65;margin-top:10px;overflow-wrap:anywhere}.meta strong{color:var(--ink)}
+.editbox{display:none;border-top:1px solid var(--line2);padding:20px}.editbox.show{display:block}
+.framebox{display:none;border-top:1px solid var(--line2);padding:16px}.framebox.show{display:block}
+iframe{width:100%;height:min(70vh,640px);border:1px solid var(--line2);border-radius:16px;background:#000}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:700;line-height:1.5}.check input{width:auto;margin-top:3px}
+.empty{color:var(--muted);text-align:center;padding:34px 18px;line-height:1.65}
+:focus-visible{outline:3px solid rgba(247,215,116,.75);outline-offset:2px}
+@media(max-width:720px){.row{grid-template-columns:1fr}.item-head{grid-template-columns:1fr}.cover{aspect-ratio:16/9;min-height:0}.actions .btn{flex:1 1 140px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <span class="eyebrow">Markas Main · Khusus Kurator</span>
+  <h1>Panel Kurasi Markas Main</h1>
+  <p class="lead">Setujui, tolak, atau edit kiriman builder. Yang disetujui tampil di rak Markas Main dan dimainkan di dalam etalase. Yang belum disetujui tidak tampil ke publik. Masuk sekali saja: perangkat ini sesudah itu diingat 90 hari (diperpanjang tiap panel dibuka), tidak perlu isi token lagi.</p>
+
+  <section class="card" id="loginCard">
+    <h2>Masuk kurasi — sekali saja</h2>
+    <p class="lead">Tempel token dari berkas server sekali di perangkat ini. Sesudah masuk, perangkat diingat 90 hari dan diperpanjang otomatis tiap panel dibuka. Token tidak disimpan di browser.</p>
+    <form id="loginForm">
+    <label for="adminUser">Pengguna</label>
+    <input id="adminUser" type="text" autocomplete="username" value="kurator" readonly>
+    <label for="adminToken">Token kurasi server</label>
+    <input id="adminToken" type="password" autocomplete="current-password" placeholder="Tempel token dari berkas server">
+    <div class="actions"><button class="btn btn-primary" id="loginBtn" type="submit">Masuk &amp; Ingat Perangkat Ini</button>
+    <a class="btn btn-ghost" href="/">Ke Etalase</a></div>
+    </form>
+    <div class="msg" id="loginMsg" role="status"></div>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="tabs" role="group" aria-label="Jenis kurasi">
+      <button class="chip" type="button" data-view="game" aria-pressed="true">🎮 Submit Game</button>
+      <button class="chip" type="button" data-view="saran" aria-pressed="false">📮 Kotak Saran <span id="cSaranBaru"></span></button>
+    </div>
+    <div id="gameView">
+    <div class="tabs" role="group" aria-label="Saring status">
+      <button class="chip" type="button" data-status="pending" aria-pressed="true">Menunggu <span id="cPending"></span></button>
+      <button class="chip" type="button" data-status="approved" aria-pressed="false">Disetujui <span id="cApproved"></span></button>
+      <button class="chip" type="button" data-status="rejected" aria-pressed="false">Ditolak <span id="cRejected"></span></button>
+      <button class="chip" type="button" data-status="all" aria-pressed="false">Semua</button>
+      <button class="chip" type="button" id="refreshBtn">Muat Ulang</button>
+      <button class="chip" type="button" id="logoutBtn">Keluar</button>
+    </div>
+    <div class="msg" id="panelMsg" role="status"></div>
+    <div id="list"></div>
+    </div>
+    <div id="saranView" hidden>
+      <div class="tabs" role="group" aria-label="Saring saran">
+        <button class="chip" type="button" data-saran="baru" aria-pressed="true">Baru <span id="cSBaru"></span></button>
+        <button class="chip" type="button" data-saran="dibaca" aria-pressed="false">Dibaca <span id="cSDibaca"></span></button>
+        <button class="chip" type="button" data-saran="selesai" aria-pressed="false">Selesai <span id="cSSelesai"></span></button>
+        <button class="chip" type="button" data-saran="all" aria-pressed="false">Semua</button>
+        <button class="chip" type="button" id="saranRefresh">Muat Ulang</button>
+      </div>
+      <div class="msg" id="saranMsg" role="status"></div>
+      <div id="saranList"></div>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+"use strict";
+var status='pending', items=[];
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function show(id,text,ok){var el=$(id);el.textContent=text;el.className='msg show '+(ok?'ok':'err')}
+function api(path,opts){
+  opts=opts||{};opts.credentials='same-origin';opts.headers=Object.assign({'X-DM-Client':'1','Content-Type':'application/json'},opts.headers||{});
+  return fetch(path,opts).then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error(j.msg||'Server menolak permintaan ini. Coba lagi sebentar.');e.status=r.status;throw e}return j},function(){var e=new Error('Jawaban server tidak terbaca. Coba muat ulang.');e.status=r.status;throw e})},function(){throw new Error('Tidak tersambung ke server. Periksa koneksi, lalu coba lagi.')});
+}
+function load(){
+  return api('/api/admin/submissions?status='+encodeURIComponent(status)).then(function(j){
+    items=j.items||[];
+    $('cPending').textContent='('+((j.counts||{}).pending||0)+')';
+    $('cApproved').textContent='('+((j.counts||{}).approved||0)+')';
+    $('cRejected').textContent='('+((j.counts||{}).rejected||0)+')';
+    $('loginCard').hidden=true;$('panel').hidden=false;
+    render();loadSaran();
+  });
+}
+
+var saranStatus='baru', saranItems=[];
+function loadSaran(){
+  return api('/api/admin/saran?status='+encodeURIComponent(saranStatus)).then(function(j){
+    saranItems=j.items||[];
+    $('cSBaru').textContent='('+((j.counts||{}).baru||0)+')';
+    $('cSDibaca').textContent='('+((j.counts||{}).dibaca||0)+')';
+    $('cSSelesai').textContent='('+((j.counts||{}).selesai||0)+')';
+    $('cSaranBaru').textContent=((j.counts||{}).baru?'('+j.counts.baru+')':'');
+    renderSaran();
+  }).catch(function(e){show('saranMsg',e.message,false)});
+}
+function renderSaran(){
+  var box=$('saranList');
+  if(!saranItems.length){box.innerHTML='<div class="card empty">Tidak ada saran pada saringan ini.</div>';return}
+  box.innerHTML=saranItems.map(function(it,i){
+    var st=it.status==='baru'?'Baru':it.status==='dibaca'?'Dibaca':'Selesai';
+    var when=new Date(it.createdAt).toLocaleString('id-ID');
+    return '<article class="card" data-si="'+i+'"><span class="badge">'+st+'</span> '
+    +'<span class="badge">'+esc(it.category)+'</span>'
+    +'<div class="meta"><strong>'+esc(it.name||'Tanpa nama')+'</strong> · '+esc(when)
+    +(it.contact?'<br>Kontak: '+esc(it.contact):'')+'</div>'
+    +'<p class="meta" style="white-space:pre-wrap">'+esc(it.message)+'</p>'
+    +'<div class="actions">'
+    +'<button class="btn btn-ghost" data-sact="dibaca" type="button">Tandai Dibaca</button>'
+    +'<button class="btn btn-green" data-sact="selesai" type="button">✓ Selesai</button>'
+    +'<button class="btn btn-ghost" data-sact="baru" type="button">Kembalikan Baru</button>'
+    +'<button class="btn btn-red" data-sact="delete" type="button">Hapus</button>'
+    +'</div></article>';
+  }).join('');
+}
+document.querySelectorAll('[data-view]').forEach(function(chip){
+  chip.addEventListener('click',function(){
+    document.querySelectorAll('[data-view]').forEach(function(c){c.setAttribute('aria-pressed',c===chip?'true':'false')});
+    $('gameView').hidden=chip.dataset.view!=='game';
+    $('saranView').hidden=chip.dataset.view!=='saran';
+    if(chip.dataset.view==='saran')loadSaran();
+  });
+});
+document.querySelectorAll('[data-saran]').forEach(function(chip){
+  chip.addEventListener('click',function(){
+    saranStatus=chip.dataset.saran;
+    document.querySelectorAll('[data-saran]').forEach(function(c){c.setAttribute('aria-pressed',c===chip?'true':'false')});
+    loadSaran();
+  });
+});
+$('saranRefresh').addEventListener('click',loadSaran);
+$('saranList').addEventListener('click',function(e){
+  var btn=e.target.closest('button');if(!btn||!btn.dataset.sact)return;
+  var card=e.target.closest('[data-si]');var it=saranItems[Number(card.dataset.si)];
+  if(btn.dataset.sact==='delete'&&!confirm('Hapus saran ini selamanya?'))return;
+  btn.disabled=true;
+  api('/api/admin/saran/action',{method:'POST',body:JSON.stringify({id:it.id,action:btn.dataset.sact})})
+    .then(function(){return loadSaran()})
+    .catch(function(err){btn.disabled=false;show('saranMsg',err.message,false)});
+});
+function field(label,name,val,type){
+  return '<div><label>'+esc(label)+'</label><input data-f="'+name+'" type="'+(type||'text')+'" value="'+esc(val)+'"></div>';
+}
+function render(){
+  var box=$('list');
+  if(!items.length){box.innerHTML='<div class="card empty">Tidak ada kiriman pada saringan ini.</div>';return}
+  box.innerHTML=items.map(function(it,i){
+    var st=it.status==='approved'?'Disetujui':it.status==='rejected'?'Ditolak':'Menunggu kurasi';
+    return '<article class="card item" data-i="'+i+'">'
+    +'<div class="item-head"><img class="cover" src="'+esc(it.coverUrl)+'" alt="Screenshot '+esc(it.title)+'" loading="lazy" referrerpolicy="no-referrer">'
+    +'<div class="item-body"><span class="badge '+esc(it.status)+'">'+st+'</span>'
+    +'<h2 style="margin-top:12px">'+esc(it.title)+'</h2>'
+    +'<div class="meta"><strong>'+esc(it.builder)+'</strong> · '+esc(it.genre)+' · '+esc(it.platform)+(it.version?' · versi '+esc(it.version):'')+'<br>'
+    +esc(it.description)+'<br>'
+    +'Link main: <a href="'+esc(it.playUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(it.playUrl)+'</a><br>'
+    +'Kontak: '+esc(it.email)+(it.webhookUrl?'<br>Webhook versi: '+esc(it.webhookUrl):'')
+    +(it.curatorNote?'<br>Catatan: '+esc(it.curatorNote):'')+'</div>'
+    +'<label>Catatan kurasi untuk builder</label><input data-note value="'+esc(it.curatorNote||'')+'" placeholder="Alasan setuju/tolak, atau yang perlu diperbaiki">'
+    +'<div class="actions">'
+    +'<button class="btn btn-green" data-act="approve" type="button">✓ Setujui &amp; Tampilkan</button>'
+    +'<button class="btn btn-red" data-act="reject" type="button">✕ Tolak</button>'
+    +'<button class="btn btn-ghost" data-act="pending" type="button">Kembalikan Menunggu</button>'
+    +'<button class="btn btn-ghost" data-toggle="edit" type="button">Edit Isian</button>'
+    +'<button class="btn btn-ghost" data-toggle="frame" type="button">Tes Main di Bingkai</button>'
+    +'<button class="btn btn-ghost" data-act="delete" type="button">Hapus</button>'
+    +'</div></div></div>'
+    +'<div class="framebox" data-box="frame"><iframe title="Tes bingkai '+esc(it.title)+'" sandbox="allow-scripts allow-same-origin allow-pointer-lock" allow="fullscreen; gamepad" referrerpolicy="no-referrer" loading="lazy" data-src="'+esc(it.playUrl)+'"></iframe>'
+    +'<p class="meta">Kalau bingkai kosong/ditolak browser, situs builder belum mengizinkan dibingkai. Minta builder melepas X-Frame-Options / frame-ancestors untuk Markas Main.</p></div>'
+    +'<div class="editbox" data-box="edit"><div class="row">'
+    +field('Judul','title',it.title)+field('Builder/studio','builder',it.builder)
+    +field('Email kontak','email',it.email,'email')+field('Genre','genre',it.genre)
+    +field('Link main HTTPS','playUrl',it.playUrl,'url')+field('Link screenshot HTTPS','coverUrl',it.coverUrl,'url')
+    +field('Platform (hp/desktop/keduanya)','platform',it.platform)+field('Versi','version',it.version||'')
+    +'</div><label>Deskripsi</label><textarea data-f="description">'+esc(it.description)+'</textarea>'
+    +'<label>Webhook versi (opsional)</label><input data-f="webhookUrl" type="url" value="'+esc(it.webhookUrl||'')+'">'
+    +'<label class="check"><input data-f="embedAllowed" type="checkbox" '+(it.embedAllowed?'checked':'')+'> Builder mengizinkan game dibingkai di Markas Main</label>'
+    +'<div class="actions"><button class="btn btn-primary" data-act="edit" type="button">Simpan Edit</button></div></div>'
+    +'</article>';
+  }).join('');
+}
+$('loginForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var t=$('adminToken').value.trim();
+  if(!t){show('loginMsg','Tempel token kurasi dulu, sekali ini saja.',false);return}
+  $('loginBtn').disabled=true;
+  api('/api/admin/login',{method:'POST',body:JSON.stringify({token:t})})
+    .then(function(j){$('adminToken').value='';show('loginMsg',j.msg,true);return load()})
+    .catch(function(e){$('loginBtn').disabled=false;show('loginMsg',e.message,false)});
+});
+document.querySelectorAll('[data-status]').forEach(function(chip){
+  chip.addEventListener('click',function(){
+    status=chip.dataset.status;
+    document.querySelectorAll('[data-status]').forEach(function(c){c.setAttribute('aria-pressed',c===chip?'true':'false')});
+    load().catch(function(e){show('panelMsg',e.message,false)});
+  });
+});
+$('refreshBtn').addEventListener('click',function(){load().catch(function(e){show('panelMsg',e.message,false)})});
+$('logoutBtn').addEventListener('click',function(){api('/api/admin/logout',{method:'POST',body:'{}'}).then(function(){location.reload()}).catch(function(){location.reload()})});
+$('list').addEventListener('click',function(e){
+  var btn=e.target.closest('button');if(!btn)return;
+  var card=e.target.closest('.item');var it=items[Number(card.dataset.i)];
+  if(btn.dataset.toggle){
+    var box=card.querySelector('[data-box="'+btn.dataset.toggle+'"]');
+    box.classList.toggle('show');
+    if(btn.dataset.toggle==='frame'){var fr=box.querySelector('iframe');if(fr&&!fr.src)fr.src=fr.dataset.src}
+    return;
+  }
+  var act=btn.dataset.act;if(!act)return;
+  if(act==='delete'&&!confirm('Hapus kiriman '+it.title+' selamanya?'))return;
+  var payload={id:it.id,action:act,note:card.querySelector('[data-note]').value};
+  if(act==='edit'){
+    var f={};
+    card.querySelectorAll('[data-f]').forEach(function(el){f[el.dataset.f]=el.type==='checkbox'?el.checked:el.value});
+    payload.fields=f;
+  }
+  btn.disabled=true;
+  api('/api/admin/submissions/action',{method:'POST',body:JSON.stringify(payload)})
+    .then(function(j){show('panelMsg',j.msg,true);return load()})
+    .catch(function(err){btn.disabled=false;show('panelMsg',err.message,false)});
+});
+load().catch(function(e){if(e.status&&e.status!==401)show('loginMsg',e.message,false)});
+})();
+</script>
+</body>
+</html>
