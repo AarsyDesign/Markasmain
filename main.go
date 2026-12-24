@@ -1793,6 +1793,12 @@ func (g *Game) useSkillLocked(p *Player, n int) {
 	if p.Dead || n < 1 || n > 3 {
 		return
 	}
+	// Zona aman desa: tidak ada serangan masuk maupun keluar, sama seperti
+	// tryAttackLocked. Skill yang dipakai sambil berdiri di teras Balai tidak
+	// boleh mengenai sasaran di luar elips.
+	if g.inTown(p.X, p.Y) {
+		return
+	}
 	if p.CD[n-1] > 0 {
 		if p.CD[n-1] <= 0.4 {
 			p.queued, p.queueT = n, 0.5
@@ -2441,7 +2447,7 @@ func (g *Game) tryAttackLocked(p *Player) {
 		var tx, ty float64
 		found := false
 		for _, q := range g.players {
-			if q.F != p.F && !q.Dead {
+			if q.F != p.F && !q.Dead && !g.inTown(q.X, q.Y) {
 				if d := dist(p.X, p.Y, q.X, q.Y); d < bestD {
 					bestD, tx, ty, found = d, q.X, q.Y, true
 				}
@@ -2481,8 +2487,8 @@ func (g *Game) tryAttackLocked(p *Player) {
 	var best *Player
 	bestD := stat(p).Range
 	for _, q := range g.players {
-		if q.F == p.F || q.Dead {
-			continue
+		if q.F == p.F || q.Dead || g.inTown(q.X, q.Y) {
+			continue // musuh di zona aman tidak bisa diserang; jangan buang pukulan
 		}
 		if d := dist(p.X, p.Y, q.X, q.Y); d < bestD {
 			best, bestD = q, d
@@ -3693,7 +3699,7 @@ func (g *Game) tick(dt float64) {
 		autoAtk := false
 		if !p.Dead && p.atkCD <= 0 { // auto-attack sama untuk manusia dan bot
 			for _, q := range g.players {
-				if q.F != p.F && !q.Dead && dist(p.X, p.Y, q.X, q.Y) < stat(p).Range {
+				if q.F != p.F && !q.Dead && !g.inTown(q.X, q.Y) && dist(p.X, p.Y, q.X, q.Y) < stat(p).Range {
 					autoAtk = true
 				}
 			}
@@ -4545,6 +4551,7 @@ func (l *ipLimiter) record(ip string, now time.Time) {
 var (
 	joinLimiter       = newIPLimiter(20, time.Minute)
 	roomCreateLimiter = newIPLimiter(5, time.Minute)  // buat ruang: ketat
+	matchJoinLimiter  = newIPLimiter(12, time.Minute) // antre/batal antrean wajar
 	authFailLimiter   = newIPLimiter(30, time.Minute) // kegagalan lookup/auth
 )
 
@@ -4758,7 +4765,7 @@ func main() {
 		roomsMu.Lock()
 		nr := len(rooms)
 		roomsMu.Unlock()
-		fmt.Fprintf(w, `{"ok":true,"game":"dua-markas","basecamp":"markas-main","update":"kotak-saran-kurasi","bytes":%d,"gzip":%d,"basecampBytes":%d,"basecampGzip":%d,"atlas":%d,"rooms":%d,"usernames":%d}`, len(indexHTML), len(indexGzip), len(basecampHTML), len(basecampGzip), len(atlasPNG), nr, usernames.count())
+		fmt.Fprintf(w, `{"ok":true,"game":"dua-markas","basecamp":"markas-main","update":"pulau-bertingkat-audit","bytes":%d,"gzip":%d,"basecampBytes":%d,"basecampGzip":%d,"atlas":%d,"rooms":%d,"usernames":%d}`, len(indexHTML), len(indexGzip), len(basecampHTML), len(basecampGzip), len(atlasPNG), nr, usernames.count())
 	})
 	mux.HandleFunc("/room/create", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -4798,7 +4805,7 @@ func main() {
 	})
 	mux.HandleFunc("/match/join", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		if !roomCreateLimiter.try(clientIP(r), time.Now()) {
+		if !matchJoinLimiter.try(clientIP(r), time.Now()) {
 			w.WriteHeader(http.StatusTooManyRequests)
 			json.NewEncoder(w).Encode(map[string]any{"ok": false, "msg": "Terlalu banyak antre, tunggu sebentar."})
 			return
@@ -5126,7 +5133,11 @@ func main() {
 				case "auto":
 					g.autoTrain[pl.F] = !g.autoTrain[pl.F]
 					ok = true
-					msg = fmt.Sprintf("Latih otomatis %v", g.autoTrain[pl.F])
+					onOff := "OFF"
+					if g.autoTrain[pl.F] {
+						onOff = "ON"
+					}
+					msg = "Latih otomatis " + onOff
 				case "latih":
 					msg = g.trainUnitLocked(pl.F, in.Kind)
 					ok = msg == ""

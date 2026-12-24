@@ -535,6 +535,38 @@ func (s *socialStore) profile(me *socialAccount) map[string]any {
 	return s.profileLocked(me)
 }
 
+// findGuestPlayer mencari pemain guest (ID + token) di ruang mana pun:
+// pemain yang sedang main di ruang solo, teman, atau matchmaking juga bisa
+// meng-upgrade akunnya, bukan hanya yang ada di ruang publik.
+func findGuestPlayer(primary *Game, id, token string) (*Game, *Player) {
+	if id == "" || token == "" {
+		return nil, nil
+	}
+	check := func(g *Game) *Player {
+		if g == nil {
+			return nil
+		}
+		g.mu.Lock()
+		defer g.mu.Unlock()
+		if p, ok := g.authPlayerLocked(id, token); ok {
+			return p
+		}
+		return nil
+	}
+	if p := check(primary); p != nil {
+		return primary, p
+	}
+	for _, g := range allRoomGames() {
+		if g == primary {
+			continue
+		}
+		if p := check(g); p != nil {
+			return g, p
+		}
+	}
+	return nil, nil
+}
+
 // registerSocialRoutes memasang endpoint /social/*. Saat nonaktif hanya
 // status yang menjawab (enabled:false); sisanya 404 agar tidak ada permukaan
 // akun yang bisa dipakai sebelum aktivasi.
@@ -601,13 +633,9 @@ func registerSocialRoutes(mux *http.ServeMux, s *socialStore, game *Game) {
 			display = cleanPlayerName(username)
 		}
 		var guest *Player
+		var guestGame *Game
 		if in.GuestID != "" || in.GuestToken != "" {
-			game.mu.Lock()
-			p, ok := game.authPlayerLocked(in.GuestID, in.GuestToken)
-			if ok {
-				guest = p
-			}
-			game.mu.Unlock()
+			guestGame, guest = findGuestPlayer(game, in.GuestID, in.GuestToken)
 			if guest == nil {
 				writeJSON(w, http.StatusForbidden, map[string]any{"ok": false, "msg": "Sesi guest tidak sah, masuk main dulu lalu upgrade."})
 				return
@@ -633,11 +661,11 @@ func registerSocialRoutes(mux *http.ServeMux, s *socialStore, game *Game) {
 			writeJSON(w, http.StatusInternalServerError, map[string]any{"ok": false, "msg": "Gagal menyimpan akun."})
 			return
 		}
-		if guest != nil {
-			game.mu.Lock()
+		if guest != nil && guestGame != nil {
+			guestGame.mu.Lock()
 			guest.accountID = a.ID
 			guest.guildTag = ""
-			game.mu.Unlock()
+			guestGame.mu.Unlock()
 		}
 		if err := s.setSessionCookie(w, r, a.ID); err != nil {
 			writeJSON(w, http.StatusInternalServerError, map[string]any{"ok": false, "msg": "Akun dibuat, sesi gagal. Silakan masuk."})

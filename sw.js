@@ -1,6 +1,6 @@
 // Service worker Markas Main: shell + aset statis saja.
 // State game, API, dan data user tidak pernah di-cache.
-const CACHE = "markas-main-shell-v2";
+const CACHE = "markas-main-shell-v3";
 const SHELL = ["/", "/manifest.webmanifest", "/logo-markas-main-192.png", "/logo-markas-main.png", "/atlas.png", "/skill-icons.webp"];
 const NEVER_CACHE = ["/state", "/events", "/input", "/join", "/rejoin", "/social", "/replay", "/health", "/room", "/match", "/username", "/api/", "/chat", "/ping", "/command", "/upgrade", "/report", "/mapdata"];
 

@@ -1996,3 +1996,93 @@ func TestPreviewMapLobby(t *testing.T) {
 		}
 	}
 }
+
+// Audit: zona aman desa berlaku untuk skill juga — skill yang dipakai dari
+// teras Balai tidak mengenai sasaran di luar elips, dan tetap normal di luar.
+func TestAuditSkillDariZonaAmanTidakKeluarDesa(t *testing.T) {
+	g := newGame()
+	thrower := &Player{ID: "tz", F: 0, Class: 3, X: 930, Y: 392, Dir: 0, Level: 1, XPNext: 60}
+	applyClass(thrower)
+	thrower.HP = thrower.MaxHP
+	g.players[thrower.ID] = thrower
+	enemy := &Player{ID: "ez", F: 1, Class: 0, X: 930, Y: 470, Level: 1, XPNext: 60}
+	applyClass(enemy)
+	enemy.HP = enemy.MaxHP
+	g.players[enemy.ID] = enemy
+	if !g.inTown(thrower.X, thrower.Y) || g.inTown(enemy.X, enemy.Y) {
+		t.Fatal("posisi uji zona aman salah")
+	}
+	g.mu.Lock()
+	g.useSkillLocked(thrower, 1)
+	g.mu.Unlock()
+	if enemy.HP != enemy.MaxHP || enemy.slowT != 0 || thrower.CD[0] != 0 {
+		t.Fatalf("skill dari zona aman keluar desa: hp %.0f/%.0f slow %.1f cd %.1f", enemy.HP, enemy.MaxHP, enemy.slowT, thrower.CD[0])
+	}
+	thrower.X, thrower.Y = 1300, 900
+	enemy.X, enemy.Y = 1400, 900
+	if g.inTown(thrower.X, thrower.Y) || g.inTown(enemy.X, enemy.Y) {
+		t.Fatal("posisi uji luar desa masih di dalam elips")
+	}
+	g.mu.Lock()
+	g.useSkillLocked(thrower, 1)
+	g.mu.Unlock()
+	if enemy.HP >= enemy.MaxHP || enemy.slowT <= 0 || thrower.CD[0] <= 0 {
+		t.Fatalf("skill di luar desa tidak jalan: hp %.0f/%.0f slow %.1f cd %.1f", enemy.HP, enemy.MaxHP, enemy.slowT, thrower.CD[0])
+	}
+}
+
+// Audit: guest yang main di ruang teman/solo juga bisa meng-upgrade akun,
+// bukan hanya guest di ruang publik.
+func TestAuditUpgradeGuestDariRuangTeman(t *testing.T) {
+	_, _, h := testSocial(t)
+	g := roomGame("GSOS1", true, 0)
+	if g == nil {
+		t.Fatal("ruang uji gagal dibuat")
+	}
+	defer func() {
+		g.stopBroadcast()
+		roomsMu.Lock()
+		delete(rooms, "GSOS1")
+		roomsMu.Unlock()
+	}()
+	g.mu.Lock()
+	guest := &Player{ID: "p77", Name: "PejuangRuang", F: 1, Class: 0, Level: 1, XPNext: 60, token: "token-guest-ruang", lastSeen: time.Now()}
+	applyClass(guest)
+	guest.HP = guest.MaxHP
+	g.players[guest.ID] = guest
+	g.mu.Unlock()
+	w, j := socReq(t, h, "POST", "/social/register", `{"username":"pejuangruang","displayName":"PejuangRuang","password":"sandi-panjang-9","guestId":"p77","guestToken":"token-guest-ruang"}`, nil)
+	if w.Code != http.StatusOK || j["account"] == nil {
+		t.Fatalf("upgrade guest ruang teman gagal: %d %v", w.Code, j)
+	}
+	g.mu.Lock()
+	linked := guest.accountID
+	g.mu.Unlock()
+	if linked == "" {
+		t.Fatal("guest ruang teman tidak terikat akun")
+	}
+	w, _ = socReq(t, h, "POST", "/social/register", `{"username":"lainlagi","password":"sandi-panjang-8","guestId":"p77","guestToken":"salah"}`, nil)
+	if w.Code != http.StatusForbidden {
+		t.Fatalf("token guest salah harus 403, dapat %d", w.Code)
+	}
+}
+
+// Audit: pembaruan peta pulau (fix canvas hitam), kotak saran ringkas, dan
+// perbaikan klien ikut terjaga di repo ini; aset atlas ikut terbawa.
+func TestAuditPetaPulauDanPerbaikanKlien(t *testing.T) {
+	html := string(indexHTML)
+	for _, want := range []string{"cliffFace", "const ISLE=", "try{paintBg();}catch(e){}", "nearBuild", "toast((j.ok", "evs==='Jembatan Rusak'"} {
+		if !strings.Contains(html, want) {
+			t.Fatalf("index.html tanpa %q", want)
+		}
+	}
+	if strings.Contains(html, "if(k==='q')tutDone('serang');") {
+		t.Fatal("tombol Q masih menandai langkah tutorial serang")
+	}
+	if !strings.Contains(string(basecampHTML), "saran-compact") || !strings.Contains(string(detailHTML), "Map pulau bertingkat gaya Tiny Swords") {
+		t.Fatal("pembaruan peta pulau/kotak saran belum ikut di repo")
+	}
+	if len(atlasPNG) < 50000 {
+		t.Fatalf("atlas.png terlalu kecil/placeholder: %d byte", len(atlasPNG))
+	}
+}
