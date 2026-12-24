@@ -2086,3 +2086,66 @@ func TestAuditPetaPulauDanPerbaikanKlien(t *testing.T) {
 		t.Fatalf("atlas.png terlalu kecil/placeholder: %d byte", len(atlasPNG))
 	}
 }
+
+// segCross: titik persilangan dua segmen (termasuk ujung), false bila sejajar.
+func segCross(a, b, c, d pt) (float64, float64, bool) {
+	rx, ry := b[0]-a[0], b[1]-a[1]
+	sx, sy := d[0]-c[0], d[1]-c[1]
+	den := rx*sy - ry*sx
+	if math.Abs(den) < 1e-9 {
+		return 0, 0, false
+	}
+	t := ((c[0]-a[0])*sy - (c[1]-a[1])*sx) / den
+	u := ((c[0]-a[0])*ry - (c[1]-a[1])*rx) / den
+	if t < -1e-9 || t > 1+1e-9 || u < -1e-9 || u > 1+1e-9 {
+		return 0, 0, false
+	}
+	return a[0] + t*rx, a[1] + t*ry, true
+}
+
+// Audit peta: kedua map sinkron — semua penyeberangan simetri putar dan
+// setiap persilangan jalan x sungai punya penyeberangan (onBridge), sehingga
+// pemain/bot tidak melambat di sungai di tengah jalan.
+func TestAuditPetaJalanSungaiSinkron(t *testing.T) {
+	for mapID := 0; mapID < 2; mapID++ {
+		g := newGameRoom("UJI", mapID)
+		br := g.bridges()
+		for _, p := range br {
+			mirror := false
+			for _, q := range br {
+				if math.Abs(p[0]+q[0]-worldW) < 0.5 && math.Abs(p[1]+q[1]-worldH) < 0.5 {
+					mirror = true
+				}
+			}
+			if !mirror {
+				t.Fatalf("map %d penyeberangan %.0f,%.0f tanpa pasangan simetri putar", mapID, p[0], p[1])
+			}
+		}
+		for ri, road := range mapRoads[mapID] {
+			for _, river := range mapRivers[mapID] {
+				for i := 0; i+1 < len(road); i++ {
+					for j := 0; j+1 < len(river); j++ {
+						x, y, ok := segCross(road[i], road[i+1], river[j], river[j+1])
+						if ok && !g.onBridge(x, y) {
+							t.Fatalf("map %d jalan %d memotong sungai di %.0f,%.0f tanpa penyeberangan", mapID, ri, x, y)
+						}
+					}
+				}
+			}
+		}
+	}
+	// Delta: 3 penyeberangan lama + 2 pasang arungan tambahan.
+	if n := len(mapCrossings[1]); n != 7 {
+		t.Fatalf("Delta penyeberangan=%d mau 7", n)
+	}
+	// Klien sinkron: jalan lebar (server 52 px), arungan tambahan, pagar ikut arah markas.
+	html := string(indexHTML)
+	for _, want := range []string{"strokeLine(r,108", "strokeLine(r,100", "drawFord", "i===1||i>=3", "Math.atan2(800-bp[1],1300-bp[0])"} {
+		if !strings.Contains(html, want) {
+			t.Fatalf("index.html tanpa sinkronisasi peta %q", want)
+		}
+	}
+	if strings.Contains(html, "strokeLine(r,30,'rgba(122,84,44,.32)')") || strings.Contains(html, "strokeLine(r,13,'rgba(222,192,132,.8)')") {
+		t.Fatal("jalan lama yang sempit masih digambar")
+	}
+}

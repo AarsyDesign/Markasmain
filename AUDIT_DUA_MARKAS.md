@@ -81,7 +81,50 @@ Perbaikan:
   sesuai uji, zona aman/pulih sesuai elips yang digambar, dan batas jujur di
   `MATCHMAKING.md` / `EMAIL_ROUTING_MARKASMAIN.md`.
 
-## 5. Belum diubah — rekomendasi lanjutan
+## 5. Revisi peta (kedua map) — sinkronisasi tampilan & gameplay
+
+Keluhan: jalan terlihat kekecilan dan tebing muncul di tengah jalan. Penyebab
+dan perbaikan:
+
+- **Lebar jalan**: server memberi bonus kecepatan sampai 52 px dari as jalan
+  (koridor 104 px), tetapi klien menggambar jalan hanya 13–26 px. Jalan kini
+  digambar sekali (bukan dua lapis berbeda lebar) dengan lapisan 108/100/88/70
+  px — bagian tepi lunak 108 px = ±54 px, pas dengan koridor server; jalur
+  gambar ulang lama dihapus supaya tidak ada lebar yang bertabrakan.
+- **Tebing/tebing ring markas di jalan**: tebing cincin markas (radius 252)
+  digambar setelah jalan dan beberapa tepat berada di as jalan (contoh: peta 0
+  jarak 2 px dari jalan). Sekarang tebing/batu ring dilewati bila pusatnya
+  dekat jalan (≥116 px untuk tebing, ≥84 px untuk batu).
+- **Jalan menutup tebing teras**: jalan (opaque, lebar) digambar setelah teras
+  dan sebelum sungai/jembatan/kota/markas; plaza kota dan pad markas kini
+  opaque sehingga jalan berhenti rapi di tepi plaza, bukan tembus di bawahnya.
+  Zona pekerja, sarang mini-bos, dan bayangan pohon dipindah sebelum jalan.
+- **Pulau**: siluet ISLE lama tidak simetri putar 180° (19 titik tanpa
+  pasangan cermin) dan lebih sempit dari area jalan pemain. Diganti siluet
+  simetris putar dengan tapak 30–2570 × 30–1570 (semua pohon, zona, monster,
+  pos, dan markas di dalam darat), paparan dangkal di bibir pantai, dan semua
+  teras/padang dipotong ke dalam pulau.
+- **Persilangan jalan × sungai Delta**: peta 1 punya 4 titik jalan memotong
+  sungai tanpa penyeberangan — (950,300), (1650,1300), (1706,313), (894,1287) —
+  sehingga pemain melambat di sungai di tengah jalan dan gambar sungai
+  memutus jalan. Ditambahkan 2 pasang penyeberangan simetri putar di
+  `mapCrossings[1]` (total 7); klien menggambar jembatan kayu untuk indeks 0/2
+  dan arungan batu untuk indeks 1 dan ≥3 (selebar jalan, sesuai radius
+  `onBridge` 125 px).
+- **Jembatan**: dek kayu diperlebar (220×140 px termasuk bayangan, papan 108 px) agar menutup koridor
+  jalan; arah dek tetap mengikuti segmen jalan terdekat.
+- **Pagar markas**: rotasi pagar di klien dulu tetap (0° / ±45°), padahal
+  segmen tumbukan server tegak lurus arah markas (bervariasi 18°/25°). Kini
+  rotasi dihitung dari arah markas server; bar HP pagar tidak ikut miring.
+- **Dekorasi**: semak/batu/tunggul menjauh dari koridor jalan baru (roadDist
+  <84, riverDist <96); rumah tambahan di pos dipindah ke sisi utara plaza
+  supaya tidak menutupi jalan; label zona tetap di lapisan atas.
+- **Uji**: `TestAuditPetaJalanSungaiSinkron` memeriksa (1) semua penyeberangan
+  punya pasangan simetri putar, (2) setiap persilangan jalan × sungai di kedua
+  map berada dalam radius `onBridge`, (3) Delta berisi 7 penyeberangan, dan
+  (4) klien memakai jalan lebar, arungan tambahan, dan rotasi pagar baru.
+
+## 6. Belum diubah — rekomendasi lanjutan
 
 - **Ruang kosong & kuota 40**: ruang solo/teman tanpa manusia baru
   dibersihkan setelah 15 menit idle. Bila pemakaian naik, pertimbangkan
@@ -96,10 +139,10 @@ Perbaikan:
   (Tiny Swords oleh Pixel Frog, Treasure Hunters, ikon GTORAVERSE) saat
   mengganti/menambah aset.
 
-## 6. Cara verifikasi
+## 7. Cara verifikasi
 
 ```sh
-go test ./...        # seluruh uji, termasuk 3 uji audit baru
+go test ./...        # seluruh uji, termasuk uji audit & sinkronisasi peta
 go run .             # lalu buka http://localhost:8105
 curl -s localhost:8105/health
 docker build -t markasmain . && docker run --rm -p 8105:8105 markasmain

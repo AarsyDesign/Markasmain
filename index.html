@@ -1331,15 +1331,11 @@ function paintBg(){const c=bg.getContext('2d',{alpha:false});c.imageSmoothingEna
  const tileTS=(name,x,y,size)=>{const a=ATLAS[name];if(a)c.drawImage(atlasImg,a[0],a[1],a[2],a[3],x,y,size,size);};
  c.fillStyle='#3fa7a5';c.fillRect(0,0,WORLD_W,WORLD_H);
  for(let ty=0;ty<WORLD_H;ty+=64)for(let tx=0;tx<WORLD_W;tx+=64)tileTS('tswater',tx,ty,64);
- // kilau air + batu/awan di laut sekeliling pulau
+ // kilau air di laut sekeliling pulau
  c.strokeStyle='rgba(255,255,255,.20)';c.lineWidth=3;c.lineCap='round';
  for(let i=0;i<90;i++){const x=(i*397)%2600,y=(i*613)%1600;
-  if(x>190&&x<2410&&y>190&&y<1410)continue;
+  if(x>70&&x<2530&&y>70&&y<1530)continue;
   c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+18,y-6,x+38,y);c.stroke();}
- spr(c,'tswrock0',70,330,1.2);spr(c,'tswrock1',2536,560,1.2);spr(c,'tswrock0',120,1520,1.1);
- spr(c,'tswrock1',2480,1480,1.1);spr(c,'tswrock0',1300,52,1);spr(c,'tswrock1',640,1552,1);
- c.globalAlpha=.85;spr(c,'tscloud0',150,96,1.1);spr(c,'tscloud1',2470,120,1.1);
- spr(c,'tscloud1',120,1460,1);spr(c,'tscloud0',2480,1520,1);c.globalAlpha=1;
  const gA=myMap===1?'tsgrassB':'tsgrassA',gB=myMap===1?'tsgrassB2':'tsgrassA2';
  // muka tebing: deretan tile batu Tiny Swords di bawah tepi selatan,
  // bibir rumput di atasnya, foam bergelombang di kaki tebing.
@@ -1358,9 +1354,12 @@ function paintBg(){const c=bg.getContext('2d',{alpha:false});c.imageSmoothingEna
   c.stroke();
  };
  const drawCliff=(x,y,size)=>{cliffFace(x-size*0.62,x+size*0.62,y-8,Math.round(size*0.72));};
- // siluet pulau berundak (orthogonal, simetri putar 180 derajat)
- const ISLE=[[430,150],[720,150],[720,95],[1140,95],[1140,150],[1460,150],[1460,95],[1880,95],[1880,150],[2170,150],[2170,95],[2450,95],[2450,430],[2505,430],[2505,760],[2450,760],[2450,1050],[2505,1050],[2505,1330],[2450,1330],[2450,1450],[2170,1450],[2170,1505],[1880,1505],[1880,1450],[1460,1450],[1460,1505],[1140,1505],[1140,1450],[720,1450],[720,1505],[430,1505],[430,1450],[150,1450],[150,1330],[95,1330],[95,1050],[150,1050],[150,760],[95,760],[95,430],[150,430],[150,150]];
+ // siluet pulau berundak (simetri putar 180 derajat, seluruh area main di darat)
+ const ISLE=[[60,60],[720,60],[720,30],[1140,30],[1140,60],[1460,60],[1460,30],[1880,30],[1880,60],[2170,60],[2170,30],[2450,30],[2450,60],[2540,60],[2540,430],[2570,430],[2570,760],[2540,760],[2540,1050],[2570,1050],[2570,1330],[2540,1330],[2540,1540],[1880,1540],[1880,1570],[1460,1570],[1460,1540],[1140,1540],[1140,1570],[720,1570],[720,1540],[430,1540],[430,1570],[150,1570],[150,1540],[60,1540],[60,1170],[30,1170],[30,840],[60,840],[60,550],[30,550],[30,270],[60,270]];
  const islePath=()=>{c.beginPath();ISLE.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();};
+ // paparan dangkal di bibir pantai (sampai tepi batas jalan pemain)
+ c.save();c.lineJoin='round';c.strokeStyle='rgba(150,226,214,.42)';c.lineWidth=76;islePath();c.stroke();
+ c.strokeStyle='rgba(255,255,255,.30)';c.lineWidth=8;islePath();c.stroke();c.restore();
  // tebing muka bawah pulau dulu (di bawah rumput), lalu rumput di atasnya
  for(let i=0;i<ISLE.length;i++){const a=ISLE[i],b=ISLE[(i+1)%ISLE.length];
   if(a[1]===b[1]&&b[0]<a[0]&&a[1]>300)cliffFace(a[0],b[0],a[1],58);}
@@ -1381,29 +1380,75 @@ function paintBg(){const c=bg.getContext('2d',{alpha:false});c.imageSmoothingEna
   cliffFace(x0+n,x1-n,y1,50,cx);
   cliffFace(x0,x0+n,y1-n*0.7,42);cliffFace(x1-n,x1,y1-n*0.7,42);
   c.save();c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.clip();
-  c.fillStyle='rgba(255,244,190,.13)';c.fillRect(x0,y0,w,h);
+  c.fillStyle='rgba(255,244,190,.09)';c.fillRect(x0,y0,w,h);
   for(let ty=y0;ty<y1;ty+=64)for(let tx=x0;tx<x1;tx+=64)if(((tx+ty)/64)%3===0)tileTS(gB,tx,ty,64);
   c.restore();
   c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();
-  c.strokeStyle='rgba(38,84,38,.28)';c.lineWidth=3;c.stroke();
+  c.strokeStyle='rgba(38,84,38,.18)';c.lineWidth=3;c.stroke();
  };
+ c.save();islePath();c.clip();
  G.bases.forEach(b=>terrace(b[0],b[1],580,420));
  G.towns.forEach(t=>terrace(t[0],t[1]+10,480,330));
  terrace(1300,800,470,330);
+ c.restore();
  // padang bunga / tanah lapang organik (elips tumpang tindih, bukan grid)
  const patch=(x,y,rx,ry,col)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0.4,0,7);c.fill();};
+ c.save();islePath();c.clip();
  for(let i=0;i<46;i++){
   const x=120+((i*613)%2360),y=110+((i*389)%1380);
-  if(riverDistJS(x,y)<130||roadDistJS(x,y)<80)continue;
+  if(riverDistJS(x,y)<130||roadDistJS(x,y)<96)continue;
   patch(x,y,90+(i%5)*26,44+(i%4)*16,i%3?'rgba(255,240,170,.10)':'rgba(20,70,30,.14)');
  }
- // lantai hutan di bawah rumpun pohon
+ c.restore();
+ // lantai hutan di bawah rumpun pohon + bayangan (sebelum jalan)
  for(const t of curTrees()){c.fillStyle='rgba(18,58,28,.30)';c.beginPath();c.ellipse(t[0],t[1]+18,66,42,0.3,0,7);c.fill();}
+ curTrees().forEach(t=>{c.fillStyle='rgba(0,0,0,.30)';c.beginPath();c.ellipse(t[0],t[1]+22,32,11,0,0,7);c.fill();});
+ // zona pekerja (dekal + properti) sebelum jalan supaya jalan lebar bersih di atasnya
+ c.save();islePath();c.clip();
+ const kinds=['kayu','makanan','kayu','makanan','kayu','makanan'];
+ for(let f=0;f<2;f++)G.zones.forEach((z,slot)=>{
+  const x=f?WORLD_W-z[0]:z[0],y=f?WORLD_H-z[1]:z[1],rich=slot===2||slot===3;
+  if(kinds[slot]==='makanan'){
+   c.fillStyle='rgba(217,119,6,.30)';c.beginPath();c.ellipse(x,y,118,62,0.3,0,7);c.fill();
+   c.strokeStyle='rgba(146,64,14,.75)';c.lineWidth=4;
+   for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(x-104,y+i*22);c.quadraticCurveTo(x,y+i*22-14,x+104,y+i*22);c.stroke();}
+   spr(c,'tssheep',x-58,y+64,0.9);spr(c,'tsmeat',x+62,y+62,0.95);
+  }else{
+   spr(c,'tsstump',x-56,y+42,1);spr(c,'tswood',x+4,y+48,1.05);spr(c,'tsstump',x+60,y+40,0.9);
+  }
+  c.strokeStyle=rich?'rgba(251,191,36,.95)':'rgba(146,64,14,.55)';c.lineWidth=rich?4:3;c.setLineDash([10,8]);
+  c.beginPath();c.arc(x,y,rich?92:84,0,7);c.stroke();c.setLineDash([]);
+  if(rich){spr(c,'tsgold',x,y+66,1);label(kinds[slot]==='kayu'?'🪵 HUTAN KAYA':'🌾 LADANG KAYA',x,y-104);}
+  else if(slot<2)label(kinds[slot]==='kayu'?'🪵 HUTAN KAYU':'🌾 LADANG MAKANAN',x,y-96);
+ });
+ c.restore();
+ // sarang mini-bos: latar sebelum jalan; batu/jamur hanya bila jauh dari jalan
+ if(G.monsters[6]){const bx=G.monsters[6][0],by=G.monsters[6][1];
+  c.fillStyle='rgba(88,28,135,.26)';c.beginPath();c.ellipse(bx,by+26,120,42,0,0,7);c.fill();
+  c.strokeStyle='rgba(168,85,247,.75)';c.lineWidth=4;c.setLineDash([12,9]);
+  c.beginPath();c.ellipse(bx,by+26,120,42,0,0,7);c.stroke();c.setLineDash([]);
+  if(roadDistJS(bx-96,by+34)>84)spr(c,'tswrock0',bx-96,by+34,1.3);
+  if(roadDistJS(bx+96,by+34)>84)spr(c,'tswrock1',bx+96,by+34,1.3,true);
+  if(roadDistJS(bx-64,by+52)>84)spr(c,'shroom',bx-64,by+52,2);
+  if(roadDistJS(bx+64,by+52)>84)spr(c,'shroom',bx+64,by+52,2);
+  label('👑 SARANG SELATAN • mini-bos muncul 2:30',bx,by-96);}
  const strokeLine=(line,width,col,dash)=>{c.strokeStyle=col;c.lineWidth=width;c.lineCap='round';c.lineJoin='round';c.setLineDash(dash||[]);c.beginPath();line.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();c.setLineDash([]);};
- // jejak tanah organik antar-landmark (bonus kecepatan di jejak)
- for(const r of G.roads){strokeLine(r,30,'rgba(122,84,44,.32)');}
- for(const r of G.roads){strokeLine(r,21,'rgba(207,169,106,.75)');}
- for(const r of G.roads){strokeLine(r,13,'rgba(222,192,132,.8)');}
+ // jejak tanah lebar: server memberi bonus sampai 52 px dari as jalan (gambar 108)
+ for(const r of G.roads){strokeLine(r,108,'rgba(74,50,26,.34)');}
+ for(const r of G.roads){strokeLine(r,100,'#a97b46');}
+ for(const r of G.roads){strokeLine(r,88,'#c39a58');}
+ for(const r of G.roads){strokeLine(r,70,'#d3ac6b');}
+ for(const r of G.roads){strokeLine(r,6,'rgba(255,244,200,.35)',[8,34]);}
+ // chevron rute caravan: di atas jalan, di bawah sungai/bangunan/plaza
+ c.fillStyle='rgba(251,191,36,.6)';
+ for(const route of G.routes)for(let i=0;i+1<route.length;i++){
+  const a=route[i],b=route[i+1],d=Math.hypot(b[0]-a[0],b[1]-a[1]),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);
+  for(let t=120;t<d-60;t+=240){
+   const x=a[0]+Math.cos(ang)*t,y=a[1]+Math.sin(ang)*t;
+   c.save();c.translate(x,y);c.rotate(ang);
+   c.beginPath();c.moveTo(-8,-9);c.lineTo(10,0);c.lineTo(-8,9);c.lineTo(-2,0);c.closePath();c.fill();c.restore();
+  }
+ }
  // sungai: tepi pasir, air Tiny Swords, foam + batu air di tepi
  for(const r of G.rivers){strokeLine(r,98,'#e3cf9a');}
  for(const r of G.rivers){strokeLine(r,90,'#3fa7a5');}
@@ -1418,25 +1463,32 @@ function paintBg(){const c=bg.getContext('2d',{alpha:false});c.imageSmoothingEna
   }
   strokeLine(r,3,'rgba(255,255,255,.4)',[26,36]);
  }
- // penyeberangan: jembatan kayu di dua titik, arungan batu di tengah
- // Sudut dek jembatan mengikuti arah jalan yang menyeberang di titik itu,
- // bukan sudut tetap: dek miring melawan jalan membuat jalur terlihat putus.
+ // penyeberangan: sudut dek mengikuti arah jalan yang menyeberang di titik itu.
+ // Jembatan kayu (indeks 0 & 2) selebar jalan; arungan batu untuk titik tengah
+ // dan penyeberangan tambahan (indeks >= 3) supaya setiap persilangan jalan x
+ // sungai punya penyeberangan yang sama dengan onBridge server (radius 125).
  const bridgeAngle=b=>{let best=1e18,ang=0;for(const r of G.roads)for(let i=0;i+1<r.length;i++){const d=segDistJS(b[0],b[1],r[i],r[i+1]);if(d<best){best=d;ang=Math.atan2(r[i+1][1]-r[i][1],r[i+1][0]-r[i][0]);}}return ang;};
- G.bridges.forEach((b,i)=>{
-  if(i===1){ // arungan / pulau tengah
-   for(let k=0;k<9;k++){const a=k*2.4,x=b[0]+Math.cos(a)*(34+(k%3)*26),y=b[1]+Math.sin(a)*(22+(k%3)*17);
-    c.fillStyle=k%2?'#a8a29e':'#c7c2b8';c.beginPath();c.ellipse(x,y,30,17,a,0,7);c.fill();
-    c.strokeStyle='rgba(70,60,40,.5)';c.lineWidth=2;c.stroke();}
-   return;
-  }
-  c.save();c.translate(b[0],b[1]);c.rotate(bridgeAngle(b));
-  c.fillStyle='rgba(0,0,0,.25)';c.fillRect(-104,-34,208,76);
-  for(let x=-100;x<100;x+=25){c.fillStyle=(x/25)%2?'#a9743f':'#bd8750';c.fillRect(x,-36,23,72);
-   c.strokeStyle='rgba(80,50,20,.55)';c.lineWidth=2;c.strokeRect(x,-36,23,72);}
-  c.fillStyle='#7c4a21';c.fillRect(-104,-44,208,9);c.fillRect(-104,35,208,9);
-  for(const x of[-96,-48,0,48,96]){c.fillRect(x-4,-48,8,16);c.fillRect(x-4,32,8,16);}
+ const drawFord=(b,ang)=>{
+  c.save();c.translate(b[0],b[1]);c.rotate(ang);
+  c.fillStyle='rgba(206,189,152,.95)';c.beginPath();c.ellipse(0,0,106,64,0,0,7);c.fill();
+  c.fillStyle='rgba(230,217,185,.5)';c.beginPath();c.ellipse(0,0,86,46,0,0,7);c.fill();
+  c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=3;c.setLineDash([14,12]);c.beginPath();c.ellipse(0,0,106,64,0,0,7);c.stroke();c.setLineDash([]);
+  for(let k=-4;k<=4;k++){const x=k*22,y=(k&1?1:-1)*14+Math.sin(k*1.7)*4;
+   c.fillStyle=k%2?'#cbc6bd':'#9f9a90';c.beginPath();c.ellipse(x,y,14,10,k*0.5,0,7);c.fill();
+   c.strokeStyle='rgba(70,60,40,.55)';c.lineWidth=2;c.stroke();}
   c.restore();
-  spr(c,'sign',b[0]-118,b[1]-52,2.6);spr(c,'sign',b[0]+118,b[1]+64,2.6,true);
+ };
+ G.bridges.forEach((b,i)=>{
+  const ang=bridgeAngle(b);
+  if(i===1||i>=3){drawFord(b,ang);return;}
+  c.save();c.translate(b[0],b[1]);c.rotate(ang);
+  c.fillStyle='rgba(0,0,0,.25)';c.fillRect(-110,-70,220,140);
+  for(let x=-104;x<104;x+=26){c.fillStyle=((x/26)|0)%2?'#a9743f':'#bd8750';c.fillRect(x,-54,24,108);
+   c.strokeStyle='rgba(80,50,20,.55)';c.lineWidth=2;c.strokeRect(x,-54,24,108);}
+  c.fillStyle='#7c4a21';c.fillRect(-110,-64,220,10);c.fillRect(-110,54,220,10);
+  for(const x of[-104,-52,0,52,104]){c.fillRect(x-4,-68,8,16);c.fillRect(x-4,52,8,16);}
+  c.restore();
+  spr(c,'sign',b[0]-128,b[1]-82,2.6);spr(c,'sign',b[0]+128,b[1]+94,2.6,true);
  });
  // pulau/plaza tengah khas tiap map
  if(myMap===1){
@@ -1457,7 +1509,9 @@ function paintBg(){const c=bg.getContext('2d',{alpha:false});c.imageSmoothingEna
   const cx=t[0],cy=t[1],r=t[2];
   // Elips emas = zona aman+penyembuhan server persis (pusat kaki Balai).
   c.fillStyle='rgba(251,191,36,.13)';c.beginPath();c.ellipse(cx,cy+34,162,114,0,0,7);c.fill();
-  c.fillStyle='rgba(226,220,196,.3)';c.beginPath();c.ellipse(cx,cy+34,148,100,0,0,7);c.fill();c.strokeStyle='rgba(146,128,92,.45)';c.lineWidth=3;for(const rr of[[62,44],[104,72],[140,94]]){c.beginPath();c.ellipse(cx,cy+34,rr[0],rr[1],0,0,7);c.stroke();}
+  c.fillStyle=myMap===1?'#93b79c':'#b0b982';c.beginPath();c.ellipse(cx,cy+34,148,100,0,0,7);c.fill();
+  c.fillStyle='rgba(226,220,196,.32)';c.beginPath();c.ellipse(cx,cy+34,148,100,0,0,7);c.fill();
+  c.strokeStyle='rgba(146,128,92,.45)';c.lineWidth=3;for(const rr of[[62,44],[104,72],[140,94]]){c.beginPath();c.ellipse(cx,cy+34,rr[0],rr[1],0,0,7);c.stroke();}
   c.strokeStyle='rgba(74,222,128,.85)';c.lineWidth=4;c.setLineDash([12,9]);
   c.beginPath();c.ellipse(cx,cy+34,162,114,0,0,7);c.stroke();c.setLineDash([]);
   // Balai Penyembuhan: bangunan besar di tengah pos, bukan lingkaran/sumur gelap
@@ -1489,40 +1543,26 @@ function paintBg(){const c=bg.getContext('2d',{alpha:false});c.imageSmoothingEna
    }
    spr(c,'tsgold',cx-96,cy-34,1);
   }
-  spr(c,i?'tshouseY':'tshouseP',cx+(i?-150:150),cy+34,0.95);
+  spr(c,i?'tshouseY':'tshouseP',cx+(i?-150:150),cy-64,0.95);
   spr(c,'tssheep',cx+(i?132:-132),cy+96,0.95,i===0);spr(c,'tssheepG',cx+(i?-118:118),cy+112,0.9,i!==0);
   spr(c,'sign',cx,cy-r+40,2.8);
   // label balai digambar dinamis lapisan atas (drawHealBuilding)
- });
- // zona pekerja kedua kubu (merah = cermin putar biru)
- const kinds=['kayu','makanan','kayu','makanan','kayu','makanan'];
- for(let f=0;f<2;f++)G.zones.forEach((z,slot)=>{
-  const x=f?WORLD_W-z[0]:z[0],y=f?WORLD_H-z[1]:z[1],rich=slot===2||slot===3;
-  if(kinds[slot]==='makanan'){
-   c.fillStyle='rgba(217,119,6,.30)';c.beginPath();c.ellipse(x,y,118,62,0.3,0,7);c.fill();
-   c.strokeStyle='rgba(146,64,14,.75)';c.lineWidth=4;
-   for(let i=-2;i<=2;i++){c.beginPath();c.moveTo(x-104,y+i*22);c.quadraticCurveTo(x,y+i*22-14,x+104,y+i*22);c.stroke();}
-   spr(c,'tssheep',x-58,y+64,0.9);spr(c,'tsmeat',x+62,y+62,0.95);
-  }else{
-   spr(c,'tsstump',x-56,y+42,1);spr(c,'tswood',x+4,y+48,1.05);spr(c,'tsstump',x+60,y+40,0.9);
-  }
-  c.strokeStyle=rich?'rgba(251,191,36,.95)':'rgba(146,64,14,.55)';c.lineWidth=rich?4:3;c.setLineDash([10,8]);
-  c.beginPath();c.arc(x,y,rich?92:84,0,7);c.stroke();c.setLineDash([]);
-  if(rich){spr(c,'tsgold',x,y+66,1);label(kinds[slot]==='kayu'?'🪵 HUTAN KAYA':'🌾 LADANG KAYA',x,y-104);}
-  else if(slot<2)label(kinds[slot]==='kayu'?'🪵 HUTAN KAYU':'🌾 LADANG MAKANAN',x,y-96);
  });
  // markas + gerbang tebing khas Dua Markas
  G.bases.forEach((b,f)=>{
   const bx=b[0],by=b[1];
   c.fillStyle=f?'rgba(239,68,68,.16)':'rgba(59,130,246,.16)';
   c.beginPath();c.arc(bx,by,238,0,7);c.fill();
-  c.fillStyle='rgba(226,220,196,.22)';c.beginPath();c.arc(bx,by,172,0,7);c.fill();c.strokeStyle='rgba(146,128,92,.4)';c.lineWidth=3;for(const rr of[72,122,166]){c.beginPath();c.arc(bx,by,rr,0,7);c.stroke();}
+  c.fillStyle=myMap===1?'#86ad92':'#a6b176';c.beginPath();c.arc(bx,by,172,0,7);c.fill();
+  c.fillStyle='rgba(226,220,196,.30)';c.beginPath();c.arc(bx,by,172,0,7);c.fill();
+  c.strokeStyle='rgba(146,128,92,.4)';c.lineWidth=3;for(const rr of[72,122,166]){c.beginPath();c.arc(bx,by,rr,0,7);c.stroke();}
   for(let i=-3;i<=3;i++){if(i===0)continue;
    const a=Math.atan2(800-by,1300-bx)+i*0.42;
    const cx=bx+Math.cos(a)*252,cy=by+Math.sin(a)*252;
-   // Tiny Swords: dinding hanya sisi bawah ring; sisi lain batu rendah.
-   if(cy>by+40)drawCliff(cx,cy,72);
-   else spr(c,'tsrock'+Math.abs(i)%4,cx,cy+18,1.15);}
+   // Jangan menaruh tebing/batu di badan jalan: lewati yang dekat jalan.
+   const rd=roadDistJS(cx,cy);
+   if(cy>by+40&&rd>116)drawCliff(cx,cy,72);
+   else if(rd>84)spr(c,'tsrock'+Math.abs(i)%4,cx,cy+18,1.15);}
   spr(c,f?'flagR':'flagB',bx-128,by-96,3);spr(c,f?'flagR':'flagB',bx+128,by-96,3);
   spr(c,'well',bx+(f?128:-128),by+124,3.2);
   spr(c,'crate',bx-92,by+112,3.6);spr(c,'barrel',bx+92,by+112,3.6);
@@ -1532,7 +1572,7 @@ function paintBg(){const c=bg.getContext('2d',{alpha:false});c.imageSmoothingEna
  // dekor semak/batu/tunggul tersebar organik (deterministik, hindari jejak/sungai)
  for(let i=0;i<150;i++){
   const x=90+((i*467)%2420),y=90+((i*733)%1420);
-  if(riverDistJS(x,y)<86||roadDistJS(x,y)<66)continue;
+  if(riverDistJS(x,y)<96||roadDistJS(x,y)<84)continue;
   if(G.towns.some(t=>Math.hypot(x-t[0],y-t[1])<170))continue;
   if(G.bases.some(b=>Math.hypot(x-b[0],y-b[1])<270))continue;
   const k=i%6;
@@ -1541,43 +1581,11 @@ function paintBg(){const c=bg.getContext('2d',{alpha:false});c.imageSmoothingEna
   else if(k===4)spr(c,'tsstump',x,y+20,0.85);
   else spr(c,'shroom',x,y+16,1.8);
  }
- // penanda jejak caravan: chevron emas kecil mengikuti rute
- c.fillStyle='rgba(251,191,36,.85)';
- for(const route of G.routes)for(let i=0;i+1<route.length;i++){
-  const a=route[i],b=route[i+1],d=Math.hypot(b[0]-a[0],b[1]-a[1]),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);
-  for(let t=120;t<d-60;t+=240){
-   const x=a[0]+Math.cos(ang)*t,y=a[1]+Math.sin(ang)*t;
-   c.save();c.translate(x,y);c.rotate(ang);
-   c.beginPath();c.moveTo(-8,-9);c.lineTo(10,0);c.lineTo(-8,9);c.lineTo(-2,0);c.closePath();c.fill();c.restore();
-  }
- }
  label(myMap===1?'🌊 DELTA MUARA KEMBAR':'🌊 SUNGAI BERLIKU',myMap===1?1560:1110,myMap===1?330:560);
  label('🦀 HUTAN SUNGAI',G.monsters[0][0],G.monsters[0][1]-86);
  label('🦀 HUTAN SUNGAI',G.monsters[3][0],G.monsters[3][1]-86);
- if(G.monsters[6]){const bx=G.monsters[6][0],by=G.monsters[6][1];
-  c.fillStyle='rgba(88,28,135,.30)';c.beginPath();c.ellipse(bx,by+26,120,42,0,0,7);c.fill();
-  c.strokeStyle='rgba(168,85,247,.8)';c.lineWidth=4;c.setLineDash([12,9]);
-  c.beginPath();c.ellipse(bx,by+26,120,42,0,0,7);c.stroke();c.setLineDash([]);
-  spr(c,'tswrock0',bx-96,by+34,1.3);spr(c,'tswrock1',bx+96,by+34,1.3,true);spr(c,'shroom',bx-64,by+52,2);spr(c,'shroom',bx+64,by+52,2);
-  label('👑 SARANG SELATAN • mini-bos muncul 2:30',bx,by-96);}
- // Jalur digambar ulang di atas plaza pos/markas, zona, ring tebing, dan
- // sarang supaya jalan tidak terlihat terpotong tertimpa gambar lain.
- // Lubang clip di sekitar bangunan/jembatan/arungan menjaga dek jembatan
- // dan bangunan tetap utuh; jalan berhenti di apron bangunan.
- c.save();c.beginPath();c.rect(0,0,WORLD_W,WORLD_H);
- for(const b of G.bases){c.moveTo(b[0]+168,b[1]);c.arc(b[0],b[1],168,0,7);}
- for(const t of G.towns){c.moveTo(t[0]+128,t[1]);c.arc(t[0],t[1],128,0,7);}
- for(const b of G.bridges){c.moveTo(b[0]+108,b[1]);c.arc(b[0],b[1],108,0,7);}
- c.moveTo(1300+126,800);c.arc(1300,800,126,0,7);
- c.clip('evenodd');
- for(const r of G.roads){strokeLine(r,26,'rgba(122,84,44,.32)');}
- for(const r of G.roads){strokeLine(r,18,'rgba(207,169,106,.75)');}
- c.fillStyle='rgba(222,192,132,.8)';
- for(const r of G.roads)for(const q of r){c.beginPath();c.arc(q[0],q[1],9,0,7);c.fill();}
- c.restore();
- // pohon penghalang digambar dinamis per frame (goyang + kedalaman y),
- // di bg hanya bayangannya.
- curTrees().forEach(t=>{c.fillStyle='rgba(0,0,0,.3)';c.beginPath();c.ellipse(t[0],t[1]+22,32,11,0,0,7);c.fill();});
+ // pohon penghalang digambar dinamis per frame (goyang + kedalaman y);
+ // bayangannya sudah digambar sebelum jalan supaya jalan lebar tetap bersih.
  for(const [txt,x,y] of labels){c.font='bold 19px system-ui';const w=c.measureText(txt).width+26;
   const lx=Math.max(w/2+6,Math.min(WORLD_W-w/2-6,x)),ly=Math.max(26,Math.min(WORLD_H-14,y));
   c.fillStyle='rgba(0,0,0,.62)';c.beginPath();c.roundRect(lx-w/2,ly-17,w,34,17);c.fill();
@@ -1993,7 +2001,9 @@ function drawStruct(s){
   if(s.kind==='fence'){
     const lvl=((state&&state.upgrades)||[[0,0,0,0],[0,0,0,0]])[s.f][2];
     if(s.hp<=0){spr(ctx,'crate',0,30,3);ctx.restore();return;}
-    if(myMap===1)ctx.rotate(s.f===0?Math.PI/4:-Math.PI/4); // pagar diagonal tegak lurus arah markas sudut
+    // Garis pagar tegak lurus arah markas, sama dengan segmen fencePush server.
+    const bp=(MAPDATA&&MAPDATA.bases&&MAPDATA.bases[s.f])||(myMap===1?(s.f===0?[360,1240]:[2240,360]):(s.f===0?[300,470]:[2300,1130]));
+    ctx.save();ctx.rotate(Math.atan2(800-bp[1],1300-bp[0]));
     ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(0,52,16,52,0,0,7);ctx.fill();
     // tiang kayu runcing vertikal (segmen penghalang 100px)
     for(let i=-2;i<=2;i++){
@@ -2003,6 +2013,7 @@ function drawStruct(s){
       if(lvl>=3){ctx.fillStyle='#e7e5e4';ctx.beginPath();ctx.moveTo(s.f===0?9:-9,y-4);ctx.lineTo(s.f===0?24:-24,y+2);ctx.lineTo(s.f===0?9:-9,y+8);ctx.closePath();ctx.fill();}
     }
     ctx.fillStyle=col;ctx.fillRect(-11,-52,22,7);ctx.fillRect(-11,45,22,7);
+    ctx.restore();
     hpBar(0,-68,52,s.hp/s.max,'#d97706');
     ctx.restore();return;
   }
